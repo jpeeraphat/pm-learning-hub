@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Project Management Learning Hub</title>
+<style>
+:root{
+  --navy:#0A2E57;--blue:#0070F2;--light:#F5F7FA;--amber:#F0AB00;
+  --green:#70AD47;--red:#C00000;--mid:#EBF4FF;--teal:#00B4D8;
+  --purple:#6C5CE7;--text:#1a1a2e;--muted:#5a6a85;--border:#D0DFF0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.6;}
+
+/* ── HEADER ── */
+header{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:58px;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-badge{background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:4px;letter-spacing:.5px;}
+.logo-text{font-size:15px;font-weight:700;color:#fff;}
+.main-nav{display:flex;gap:2px;}
+.main-nav button{background:none;border:none;color:rgba(255,255,255,.75);font-size:13px;padding:8px 14px;border-radius:4px;cursor:pointer;transition:background .2s,color .2s;}
+.main-nav button:hover{background:rgba(255,255,255,.1);color:#fff;}
+.main-nav button.active{background:var(--blue);color:#fff;}
+.sub-nav{display:none;background:rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.1);padding:0 28px;overflow-x:auto;}
+.sub-nav.visible{display:flex;gap:2px;}
+.sub-nav button{background:none;border:none;color:rgba(255,255,255,.65);font-size:12px;padding:8px 14px;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s;}
+.sub-nav button:hover{background:rgba(255,255,255,.08);color:#fff;}
+.sub-nav button.active{color:var(--amber);border-bottom:2px solid var(--amber);}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#163d6e 60%,#0070F2 100%);color:#fff;padding:56px 32px;text-align:center;}
+.hero h1{font-size:36px;font-weight:800;margin-bottom:12px;}
+.hero p{font-size:16px;color:rgba(255,255,255,.82);max-width:660px;margin:0 auto 28px;}
+.hero-pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.hero-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;}
+.hero-pill:hover{background:rgba(255,255,255,.25);}
+
+/* ── PAGES ── */
+.page{display:none;padding:32px;max-width:1100px;margin:0 auto;}
+.page.active{display:block;}
+.sub-page{display:none;}.sub-page.active{display:block;animation:fadeIn .2s;}
+
+/* ── TYPOGRAPHY ── */
+.sec-title{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px;padding-bottom:10px;border-bottom:3px solid var(--blue);display:inline-block;}
+.sec-desc{color:var(--muted);margin-bottom:24px;font-size:15px;}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:10px;padding:22px;box-shadow:0 2px 10px rgba(10,46,87,.08);border:1px solid var(--border);margin-bottom:18px;}
+.card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.card p,.card li{font-size:13px;color:var(--muted);}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;}
+
+/* ── CALLOUTS ── */
+.callout{border-radius:6px;padding:14px 16px;font-size:13px;margin:14px 0;line-height:1.6;}
+.callout.info{background:var(--mid);border-left:4px solid var(--blue);}
+.callout.warn{background:#FFF4E0;border-left:4px solid var(--amber);}
+.callout.tip{background:#EBF8F0;border-left:4px solid var(--green);}
+.callout.red{background:#FFEAEA;border-left:4px solid var(--red);}
+.cl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.callout.info .cl{color:var(--blue);}
+.callout.warn .cl{color:#8a5c00;}
+.callout.tip .cl{color:#2d7a4a;}
+.callout.red .cl{color:var(--red);}
+
+/* ── ACCORDION ── */
+.accordion{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;}
+.acc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);transition:background .15s;}
+.acc-head:hover{background:var(--mid);}
+.acc-head .num{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+.acc-head .chevron{font-size:18px;color:var(--blue);transition:transform .2s;}
+.acc-head.open .chevron{transform:rotate(180deg);}
+.acc-body{display:none;padding:16px 18px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.7;}
+.acc-body.open{display:block;animation:fadeIn .2s;}
+.acc-body strong{color:var(--navy);}
+
+/* ── DOMAIN CARDS ── */
+.domain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.domain-card{border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid var(--border);transition:box-shadow .2s,transform .15s;}
+.domain-card:hover{box-shadow:0 4px 16px rgba(0,112,242,.15);transform:translateY(-2px);}
+.domain-card.open{border-color:var(--blue);}
+.dc-head{padding:16px;color:#fff;text-align:center;}
+.dc-icon{font-size:26px;margin-bottom:6px;}
+.dc-name{font-size:13px;font-weight:700;}
+.dc-body{padding:14px;background:#fff;font-size:12px;color:var(--muted);display:none;}
+.domain-card.open .dc-body{display:block;}
+
+/* ── INTERACTIVE TOOLS ── */
+.tool-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0;}
+.tool-tab{padding:8px 18px;border-radius:20px;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .15s;}
+.tool-tab:hover{border-color:var(--blue);color:var(--blue);}
+.tool-tab.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+.tool-panel{display:none;margin-top:16px;}.tool-panel.active{display:block;animation:fadeIn .2s;}
+
+/* ── WBS ── */
+.wbs-tree{font-family:Arial,sans-serif;}
+.wbs-node{margin:4px 0;}
+.wbs-label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;cursor:pointer;transition:background .15s;font-size:13px;}
+.wbs-label:hover{background:var(--mid);}
+.wbs-label .wbs-badge{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.wbs-children{margin-left:28px;border-left:2px solid var(--border);padding-left:14px;display:none;}
+.wbs-children.open{display:block;}
+.wbs-detail{background:var(--mid);border-radius:6px;padding:10px 12px;margin:4px 0;font-size:12px;color:var(--text);display:none;}
+.wbs-detail.open{display:block;}
+
+/* ── RACI ── */
+.raci-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;}
+.raci-table th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-size:12px;}
+.raci-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.raci-table tr:nth-child(even) td{background:var(--mid);}
+.raci-pill{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:800;text-align:center;}
+.raci-R{background:#EBF4FF;color:var(--blue);}
+.raci-A{background:#FFF4E0;color:#8a5c00;}
+.raci-C{background:#EBF8F0;color:#2d7a4a;}
+.raci-I{background:#F5F0FF;color:var(--purple);}
+
+/* ── RISK REGISTER ── */
+.risk-table{width:100%;border-collapse:collapse;font-size:13px;}
+.risk-table th{background:var(--navy);color:#fff;padding:10px 12px;font-size:12px;text-align:left;}
+.risk-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.risk-table tr:nth-child(even) td{background:var(--mid);}
+.rag{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:middle;margin-right:5px;}
+.rag.r{background:var(--red);}
+.rag.a{background:var(--amber);}
+.rag.g{background:var(--green);}
+
+/* ── GANTT ── */
+.gantt-wrap{overflow-x:auto;margin-top:12px;}
+.gantt-table{border-collapse:collapse;min-width:700px;width:100%;}
+.gantt-table th{background:var(--navy);color:#fff;padding:8px 12px;font-size:11px;text-align:left;white-space:nowrap;}
+.gantt-table td{padding:6px 12px;border-bottom:1px solid var(--border);font-size:12px;white-space:nowrap;}
+.gantt-bar-cell{padding:4px 6px;}
+.gantt-bar{height:20px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:700;color:#fff;cursor:pointer;transition:filter .15s;}
+.gantt-bar:hover{filter:brightness(1.1);}
+
+/* ── SCRUM BOARD ── */
+.sprint-meta{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.sprint-stat{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:center;}
+.sprint-stat .sv{font-size:22px;font-weight:800;color:var(--blue);}
+.sprint-stat .sl{font-size:11px;color:var(--muted);text-transform:uppercase;}
+.kanban-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px;}
+.kb-col{background:var(--light);border-radius:8px;padding:12px;min-height:300px;}
+.kb-col-head{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.kb-col-head .kb-count{background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;}
+.kb-card{background:#fff;border-radius:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--border);font-size:12px;cursor:grab;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:box-shadow .15s;}
+.kb-card:hover{box-shadow:0 3px 12px rgba(0,112,242,.15);}
+.kb-card .kc-title{font-weight:700;color:var(--navy);margin-bottom:4px;}
+.kb-card .kc-meta{color:var(--muted);font-size:11px;}
+.kc-tag{display:inline-block;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700;margin-right:4px;}
+
+/* ── KANBAN BOARD ── */
+.kanban-simple{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px;}
+.ks-col{background:var(--light);border-radius:8px;padding:10px;}
+.ks-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:6px 10px;border-radius:5px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.ks-card{background:#fff;border-radius:5px;padding:8px 10px;margin-bottom:6px;font-size:12px;border:1px solid var(--border);cursor:pointer;transition:box-shadow .15s;}
+.ks-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.wip-badge{font-size:10px;background:rgba(255,255,255,.25);padding:1px 6px;border-radius:8px;}
+
+/* ── COMPARE TABLE ── */
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;}
+.compare-table th{padding:10px 14px;text-align:left;font-size:12px;}
+.compare-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+.compare-table tr:nth-child(even) td{background:var(--mid);}
+.th-water{background:#2C3E50;color:#fff;}
+.th-agile{background:var(--blue);color:#fff;}
+.th-hybrid{background:var(--purple);color:#fff;}
+.th-label{background:var(--navy);color:#fff;}
+
+/* ── SCENARIO CARDS ── */
+.scenario{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.sc-head{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+.sc-head h3{font-size:14px;font-weight:700;}
+.sc-badge{background:var(--amber);color:var(--navy);font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.sc-body{padding:18px;}
+.sc-situation{color:var(--muted);font-size:13px;margin-bottom:14px;}
+.sc-challenge{background:#FFF4E0;border-left:4px solid var(--amber);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;margin-bottom:14px;}
+.sc-toggle{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s;}
+.sc-toggle:hover{background:#0060D0;}
+.sc-answer{display:none;margin-top:14px;background:#EBF8F0;border-left:4px solid var(--green);padding:12px 16px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.7;}
+.sc-answer.open{display:block;animation:fadeIn .2s;}
+
+/* ── PHASE TIMELINE ── */
+.timeline{display:flex;overflow-x:auto;padding-bottom:8px;margin:24px 0;}
+.phase-block{flex:1;min-width:130px;cursor:pointer;transition:transform .15s;}
+.phase-block:hover{transform:translateY(-3px);}
+.phase-top{padding:14px 12px;text-align:center;color:#fff;font-weight:700;}
+.phase-block:first-child .phase-top{border-radius:8px 0 0 0;}
+.phase-block:last-child .phase-top{border-radius:0 8px 0 0;}
+.phase-num{font-size:20px;font-weight:800;display:block;margin-bottom:2px;}
+.phase-name{font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.phase-arrow{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;margin:0 auto;}
+.phase-body{background:#fff;border:1px solid var(--border);padding:12px;font-size:11px;color:var(--muted);min-height:70px;border-top:none;}
+.phase-block:first-child .phase-body{border-radius:0 0 0 8px;}
+.phase-block:last-child .phase-body{border-radius:0 0 8px 0;}
+.phase-detail{display:none;background:#fff;border-radius:8px;border:2px solid var(--blue);padding:22px;margin-top:4px;}
+.phase-detail.open{display:block;animation:fadeIn .2s;}
+.phase-detail h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.pd-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:8px;font-weight:700;}
+.pd-col ul{padding-left:16px;}
+.pd-col li{font-size:12px;color:var(--muted);margin-bottom:5px;}
+.p1t{background:#6C5CE7;}.p1a{border-top:8px solid #6C5CE7;}
+.p2t{background:#0070F2;}.p2a{border-top:8px solid #0070F2;}
+.p3t{background:#00B4D8;}.p3a{border-top:8px solid #00B4D8;}
+.p4t{background:#F0AB00;}.p4a{border-top:8px solid #F0AB00;}
+.p5t{background:#27AE60;}.p5a{border-top:8px solid #27AE60;}
+.p6t{background:#2C3E50;}.p6a{border-top:8px solid #2C3E50;}
+
+/* ── MODULES ── */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+.mod-card{background:#fff;border-radius:8px;padding:18px;border:2px solid var(--border);cursor:pointer;transition:box-shadow .2s,transform .15s;}
+.mod-card:hover{box-shadow:0 4px 16px rgba(0,112,242,.15);transform:translateY(-2px);}
+.mod-card.selected{border-color:var(--blue);background:var(--mid);}
+.mod-code{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:4px;}
+.mod-name{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.mod-desc{font-size:11px;color:var(--muted);}
+.mod-detail{display:none;background:var(--mid);border-radius:8px;padding:20px;border-left:4px solid var(--blue);margin-top:8px;}
+.mod-detail.open{display:block;animation:fadeIn .2s;}
+.mod-detail h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.md-col h4{font-size:11px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;font-weight:700;}
+.md-col ul{padding-left:15px;}
+.md-col li{font-size:12px;color:var(--text);margin-bottom:5px;}
+.ex-box{background:#fff;border-radius:6px;padding:12px 14px;margin-top:12px;border:1px solid var(--border);}
+.ex-label{font-size:10px;text-transform:uppercase;font-weight:700;color:var(--amber);letter-spacing:.5px;margin-bottom:5px;}
+
+/* ── RAID TABS ── */
+.raid-tabs{display:flex;gap:4px;margin-bottom:-1px;}
+.raid-tab{padding:8px 18px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;background:var(--light);cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);}
+.raid-tab.active{background:#fff;color:var(--navy);border-bottom:1px solid #fff;}
+.raid-panel{display:none;background:#fff;border:1px solid var(--border);border-radius:0 8px 8px 8px;padding:18px;}
+.raid-panel.active{display:block;animation:fadeIn .2s;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:var(--navy);color:#fff;padding:9px 12px;text-align:left;font-size:12px;}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:nth-child(even) td{background:var(--mid);}
+
+/* ── BTP ── */
+.btp-stack{display:flex;flex-direction:column;gap:4px;max-width:760px;margin:20px auto;}
+.btp-layer{border-radius:8px;padding:14px 20px;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:filter .2s,transform .15s;}
+.btp-layer:hover{filter:brightness(1.1);transform:translateX(3px);}
+.btp-layer .lt{font-weight:700;font-size:13px;}
+.btp-layer .ls{font-size:11px;opacity:.85;}
+.btp-layer .ltag{background:rgba(255,255,255,.2);padding:2px 10px;border-radius:12px;font-size:10px;font-weight:600;}
+.btp-detail{display:none;background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:6px;animation:fadeIn .2s;}
+.btp-detail.open{display:block;}
+.btp-detail h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+.btp-dg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.btp-dc h5{font-size:11px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;font-weight:700;}
+.btp-dc ul{padding-left:14px;}
+.btp-dc li{font-size:12px;color:var(--muted);margin-bottom:4px;}
+
+/* ── EDITIONS ── */
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+.ed-card{border-radius:10px;overflow:hidden;border:2px solid var(--border);}
+.ed-card.std{border-color:var(--blue);}
+.ed-card.adv{border-color:var(--purple);}
+.ed-head{padding:16px 20px;color:#fff;}
+.ed-card.std .ed-head{background:var(--blue);}
+.ed-card.adv .ed-head{background:var(--purple);}
+.ed-head h3{font-size:16px;font-weight:800;margin-bottom:3px;}
+.ed-head p{font-size:11px;opacity:.85;}
+.ed-body{padding:16px 20px;background:#fff;}
+.feat{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px;}
+.fc{width:17px;height:17px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;margin-top:2px;}
+.fc.y{background:var(--green);}
+.fc.n{background:#ccc;}
+.fc.a{background:var(--purple);}
+.ft{font-size:13px;color:var(--text);}
+.ft small{display:block;font-size:11px;color:var(--muted);}
+
+/* ── USE CASES ── */
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.uc-card{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .15s;}
+.uc-card:hover{box-shadow:0 6px 20px rgba(0,112,242,.14);transform:translateY(-3px);}
+.uc-head{padding:14px 16px;color:#fff;}
+.uc-head .ui{font-size:24px;margin-bottom:5px;}
+.uc-head h4{font-size:13px;font-weight:700;}
+.uc-body{padding:12px 16px;}
+.uc-body p{font-size:12px;color:var(--muted);}
+.uc-detail{display:none;background:#F0F4FF;border-top:1px solid var(--border);padding:12px 16px;font-size:12px;color:var(--text);line-height:1.6;}
+.uc-detail.open{display:block;}
+
+/* ── GLOSSARY ── */
+.gsearch{width:100%;padding:11px 15px;border:2px solid var(--border);border-radius:8px;font-size:14px;margin-bottom:18px;outline:none;transition:border-color .2s;}
+.gsearch:focus{border-color:var(--blue);}
+.glist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gitem{background:#fff;border-radius:8px;padding:14px;border:1px solid var(--border);}
+.gterm{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:3px;}
+.gcat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.gdef{font-size:12px;color:var(--muted);}
+
+/* ── ARCH FLOW ── */
+.arch-flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding:18px 4px;}
+.an{flex-shrink:0;background:#fff;border:2px solid var(--blue);border-radius:8px;padding:12px 14px;text-align:center;min-width:110px;cursor:pointer;transition:box-shadow .2s,transform .15s;}
+.an:hover{box-shadow:0 4px 14px rgba(0,112,242,.18);transform:translateY(-3px);}
+.an.sel{background:var(--mid);border-color:var(--navy);}
+.an .ai{font-size:22px;margin-bottom:3px;}
+.an .al{font-size:11px;font-weight:700;color:var(--navy);}
+.an .as{font-size:10px;color:var(--muted);}
+.aarrow{color:var(--blue);font-size:20px;padding:0 5px;flex-shrink:0;}
+.arch-detail{display:none;background:var(--mid);border-radius:8px;padding:18px;border-left:4px solid var(--blue);margin-top:8px;}
+.arch-detail.open{display:block;animation:fadeIn .2s;}
+.arch-detail h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:9px;}
+.arch-detail p,.arch-detail li{font-size:13px;color:var(--text);margin-bottom:5px;}
+.arch-detail ul{padding-left:16px;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:700px){
+  .g2,.g3,.g4,.pd-grid,.ed-grid,.md-grid,.btp-dg,.glist{grid-template-columns:1fr;}
+  .kanban-board{grid-template-columns:1fr 1fr;}
+  .kanban-simple{grid-template-columns:1fr 1fr;}
+  header .main-nav{flex-wrap:wrap;}
+  .page{padding:14px;}
+  .hero h1{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <span class="logo-badge">PM HUB</span>
+      <span class="logo-text">Project Management Learning Hub</span>
+    </div>
+    <nav class="main-nav">
+      <button class="active" onclick="showMain('home',this)">Overview</button>
+      <button onclick="showMain('pmf',this)">PM Fundamentals</button>
+      <button onclick="showMain('agile',this)">Agile Fundamentals</button>
+      <button onclick="showMain('sap',this)">SAP Project Management</button>
+      <button onclick="showMain('glossary',this)">Glossary</button>
+    </nav>
+  </div>
+  <div class="sub-nav" id="sub-pmf">
+    <button class="active" onclick="showSub('pmf','project',this)">What is a Project?</button>
+    <button onclick="showSub('pmf','principles',this)">12 Principles</button>
+    <button onclick="showSub('pmf','domains',this)">8 Domains</button>
+    <button onclick="showSub('pmf','tools',this)">Key Tools</button>
+    <button onclick="showSub('pmf','scenarios',this)">Scenarios</button>
+  </div>
+  <div class="sub-nav" id="sub-agile">
+    <button class="active" onclick="showSub('agile','whyagile',this)">What is Agile?</button>
+    <button onclick="showSub('agile','scrum',this)">Scrum</button>
+    <button onclick="showSub('agile','kanban',this)">Kanban</button>
+    <button onclick="showSub('agile','compare',this)">Agile vs Waterfall</button>
+    <button onclick="showSub('agile','ascenarios',this)">Scenarios</button>
+  </div>
+  <div class="sub-nav" id="sub-sap">
+    <button class="active" onclick="showSub('sap','whatsap',this)">What is SAP?</button>
+    <button onclick="showSub('sap','activate',this)">SAP Activate</button>
+    <button onclick="showSub('sap','modules',this)">Modules</button>
+    <button onclick="showSub('sap','governance',this)">Governance & RAID</button>
+    <button onclick="showSub('sap','btp',this)">BTP & Work Zone</button>
+    <button onclick="showSub('sap','sapscenarios',this)">Scenarios</button>
+  </div>
+</header>
+
+<!-- ════════════════ OVERVIEW ════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero" style="margin:-32px -32px 32px;max-width:none;">
+    <h1>Project Management Learning Hub</h1>
+    <p>A practical, beginner-friendly guide to project management — from core principles to SAP program delivery and modern digital platforms. No prior experience required.</p>
+    <div class="hero-pills">
+      <span class="hero-pill" onclick="showMain('pmf',document.querySelector('.main-nav button:nth-child(2)'))">PM Fundamentals (PMBOK 7)</span>
+      <span class="hero-pill" onclick="showMain('agile',document.querySelector('.main-nav button:nth-child(3)'))">Agile Fundamentals</span>
+      <span class="hero-pill" onclick="showMain('sap',document.querySelector('.main-nav button:nth-child(4)'))">SAP Project Management</span>
+    </div>
+  </div>
+
+  <p class="sec-title">How This Hub Is Structured</p>
+  <p class="sec-desc">Three learning tracks that build on each other. Start at the top and work your way down.</p>
+  <div class="g3" style="margin-bottom:28px;">
+    <div class="card" style="border-top:4px solid var(--blue);">
+      <h3>1. PM Fundamentals</h3>
+      <p>The foundation. Learn what project management is, how the PMBOK 7th edition guides modern PMs, the 12 principles, 8 performance domains, and essential tools — all explained using real ERP and software project examples.</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--purple);">
+      <h3>2. Agile Fundamentals</h3>
+      <p>The modern delivery approach. Learn Scrum, Kanban, and how Agile compares to traditional Waterfall — with interactive boards and real scenarios from software development teams.</p>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amber);">
+      <h3>3. SAP Project Management</h3>
+      <p>Applying PM in the SAP world. SAP Activate methodology, key SAP modules, program governance, and how SAP BTP and Build Work Zone fit into a modern SAP program — with real crisis scenarios and how to handle them.</p>
+    </div>
+  </div>
+
+  <p class="sec-title">Why These Three Connect</p>
+  <p class="sec-desc">A real-world SAP ERP implementation uses all three tracks simultaneously.</p>
+  <div class="card">
+    <div style="display:flex;gap:0;align-items:stretch;flex-wrap:wrap;">
+      <div style="flex:1;min-width:180px;padding:16px;border-right:2px dashed var(--border);">
+        <div style="font-size:22px;margin-bottom:6px;">🧱</div>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;font-size:13px;">PM Fundamentals</div>
+        <div style="font-size:12px;color:var(--muted);">You use PMBOK principles every day — managing stakeholders, controlling scope, tracking risk, measuring delivery.</div>
+      </div>
+      <div style="flex-shrink:0;display:flex;align-items:center;padding:0 12px;color:var(--blue);font-size:22px;">+</div>
+      <div style="flex:1;min-width:180px;padding:16px;border-right:2px dashed var(--border);">
+        <div style="font-size:22px;margin-bottom:6px;">🔄</div>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;font-size:13px;">Agile Fundamentals</div>
+        <div style="font-size:12px;color:var(--muted);">SAP Activate's Realize phase runs in Agile sprints. Understanding Scrum makes you a better SAP PM.</div>
+      </div>
+      <div style="flex-shrink:0;display:flex;align-items:center;padding:0 12px;color:var(--blue);font-size:22px;">+</div>
+      <div style="flex:1;min-width:180px;padding:16px;">
+        <div style="font-size:22px;margin-bottom:6px;">⚙️</div>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;font-size:13px;">SAP Project Management</div>
+        <div style="font-size:12px;color:var(--muted);">The context where everything above is applied — a structured SAP Activate program with real governance and real stakes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4px;">
+    <h3>Recommended Learning Path for Beginners</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <div style="display:flex;align-items:center;gap:8px;background:var(--mid);padding:10px 16px;border-radius:8px;cursor:pointer;" onclick="showMain('pmf',document.querySelector('.main-nav button:nth-child(2)'))">
+        <div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">1</div>
+        <span style="font-size:13px;font-weight:600;color:var(--navy);">What is a Project?</span>
+      </div>
+      <div style="color:var(--muted);align-self:center;">→</div>
+      <div style="display:flex;align-items:center;gap:8px;background:var(--mid);padding:10px 16px;border-radius:8px;cursor:pointer;" onclick="showMain('pmf',document.querySelector('.main-nav button:nth-child(2)'));setTimeout(()=>showSub('pmf','principles',document.querySelector('#sub-pmf button:nth-child(2)')),100)">
+        <div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">2</div>
+        <span style="font-size:13px;font-weight:600;color:var(--navy);">12 PM Principles</span>
+      </div>
+      <div style="color:var(--muted);align-self:center;">→</div>
+      <div style="display:flex;align-items:center;gap:8px;background:var(--mid);padding:10px 16px;border-radius:8px;cursor:pointer;" onclick="showMain('agile',document.querySelector('.main-nav button:nth-child(3)'))">
+        <div style="background:var(--purple);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">3</div>
+        <span style="font-size:13px;font-weight:600;color:var(--navy);">Agile Fundamentals</span>
+      </div>
+      <div style="color:var(--muted);align-self:center;">→</div>
+      <div style="display:flex;align-items:center;gap:8px;background:var(--mid);padding:10px 16px;border-radius:8px;cursor:pointer;" onclick="showMain('sap',document.querySelector('.main-nav button:nth-child(4)'))">
+        <div style="background:var(--amber);color:var(--navy);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">4</div>
+        <span style="font-size:13px;font-weight:600;color:var(--navy);">SAP Project Management</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end home -->
+
+<!-- ════════════════ PM FUNDAMENTALS ════════════════ -->
+<div id="page-pmf" class="page">
+
+<!-- sub: What is a Project? -->
+<div id="pmf-project" class="sub-page active">
+  <p class="sec-title">What is a Project?</p>
+  <p class="sec-desc">A project is temporary work with a specific goal. It has a start date, an end date, and produces a defined result. Once the goal is achieved, the project ends.</p>
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid var(--blue);">
+      <h3>Project vs. Business Operations</h3>
+      <table style="margin-top:10px;font-size:13px;">
+        <thead><tr><th>Project</th><th>Operations</th></tr></thead>
+        <tbody>
+          <tr><td>Temporary — has an end date</td><td>Ongoing — no end date</td></tr>
+          <tr><td>Produces something new</td><td>Repeats the same process</td></tr>
+          <tr><td>Has a dedicated team</td><td>Has permanent staff</td></tr>
+          <tr><td><em>Example: Implementing SAP S/4HANA</em></td><td><em>Example: Running monthly payroll in SAP</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amber);">
+      <h3>Real Example: ERP Implementation</h3>
+      <p style="margin-bottom:10px;">A company decides to replace their old accounting software with SAP S/4HANA. This is a project because:</p>
+      <ul style="padding-left:18px;">
+        <li style="font-size:13px;margin-bottom:5px;"><strong>Temporary:</strong> It runs for 18 months, then ends</li>
+        <li style="font-size:13px;margin-bottom:5px;"><strong>Unique:</strong> Every ERP implementation is different</li>
+        <li style="font-size:13px;margin-bottom:5px;"><strong>Goal:</strong> Go live on SAP with all business data migrated</li>
+        <li style="font-size:13px;"><strong>Team:</strong> Dedicated consultants, IT staff, and business users assigned for the duration</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:8px;">The Project Triangle</p>
+  <p class="sec-desc">Every project is constrained by three forces. Change one and the others are affected.</p>
+  <div class="card">
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
+      <div style="flex:1;min-width:200px;text-align:center;padding:20px;background:var(--mid);border-radius:8px;">
+        <div style="font-size:32px;margin-bottom:8px;">⏱</div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;">Scope</div>
+        <div style="font-size:12px;color:var(--muted);">What will be built or delivered. In an ERP project: which modules, which countries, which processes.</div>
+      </div>
+      <div style="flex:1;min-width:200px;text-align:center;padding:20px;background:var(--mid);border-radius:8px;">
+        <div style="font-size:32px;margin-bottom:8px;">💰</div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;">Cost</div>
+        <div style="font-size:12px;color:var(--muted);">The budget. Includes consultant fees, software licenses, hardware, internal staff time, and training.</div>
+      </div>
+      <div style="flex:1;min-width:200px;text-align:center;padding:20px;background:var(--mid);border-radius:8px;">
+        <div style="font-size:32px;margin-bottom:8px;">📅</div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;">Time</div>
+        <div style="font-size:12px;color:var(--muted);">The schedule — when will the project deliver? For SAP: the go-live date is the most critical time constraint.</div>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:14px;">
+      <div class="cl">Real Example</div>
+      The CEO announces SAP go-live in 12 months (Time is fixed). The business then adds 3 new countries to the scope (Scope increases). The PM must tell the sponsor: cost will increase, or something must be removed from scope to keep the timeline. You cannot add scope without affecting time or cost.
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:8px;">What Does a Project Manager Actually Do?</p>
+  <p class="sec-desc">The PM is responsible for delivering the project on time, within budget, and to the agreed scope — while managing people, risks, and expectations.</p>
+  <div class="g3">
+    <div class="card"><h3>🗂 Plan</h3><p>Define scope, build the schedule, estimate costs, identify risks. For an ERP project: create the project charter, workstream plan, and milestone timeline.</p></div>
+    <div class="card"><h3>👥 Lead People</h3><p>Coordinate consultants, business users, IT teams, and executives. Keep everyone aligned and moving. Resolve conflicts. Unblock issues.</p></div>
+    <div class="card"><h3>📊 Track & Report</h3><p>Monitor progress against plan. Update the RAID log. Produce weekly status reports. Run Steering Committee meetings with honest RAG status.</p></div>
+    <div class="card"><h3>⚠️ Manage Risk</h3><p>Identify what could go wrong before it does. For ERP: data quality, user adoption, RICEF scope, infrastructure delays. Have a mitigation plan for each.</p></div>
+    <div class="card"><h3>💬 Communicate</h3><p>Keep stakeholders informed. Translate technical problems into business language for executives. Translate business requirements into clear instructions for the team.</p></div>
+    <div class="card"><h3>🚪 Deliver & Close</h3><p>Manage go-live. Run hypercare. Capture lessons learned. Formally close the project and hand over to operations.</p></div>
+  </div>
+</div>
+
+<!-- sub: 12 Principles -->
+<div id="pmf-principles" class="sub-page">
+  <p class="sec-title">The 12 Project Management Principles</p>
+  <p class="sec-desc">PMBOK 7th Edition (2021) replaced rigid processes with 12 guiding principles. These are not rules — they are behaviors and mindsets that lead to successful project delivery. Click each to expand.</p>
+  <div id="principles-list"></div>
+</div>
+
+<!-- sub: 8 Domains -->
+<div id="pmf-domains" class="sub-page">
+  <p class="sec-title">The 8 Performance Domains</p>
+  <p class="sec-desc">PMBOK 7 organizes project work into 8 performance domains — areas where a PM must consistently perform well. Think of them as the eight "fields" you must manage simultaneously on any project. Click any domain to explore.</p>
+  <div class="domain-grid" id="domains-grid"></div>
+</div>
+
+<!-- sub: Key Tools -->
+<div id="pmf-tools" class="sub-page">
+  <p class="sec-title">Key Project Management Tools</p>
+  <p class="sec-desc">These are the practical tools every PM uses. Each example below is pre-filled with an ERP / software project context so you can see exactly how they work in practice.</p>
+  <div class="tool-tabs">
+    <button class="tool-tab active" onclick="showTool('wbs',this)">Work Breakdown Structure</button>
+    <button class="tool-tab" onclick="showTool('raci',this)">RACI Matrix</button>
+    <button class="tool-tab" onclick="showTool('risk',this)">Risk Register</button>
+    <button class="tool-tab" onclick="showTool('gantt',this)">Gantt Chart</button>
+  </div>
+
+  <div class="tool-panel active" id="tool-wbs">
+    <div class="callout info"><div class="cl">What is a WBS?</div>A Work Breakdown Structure breaks your entire project into smaller, manageable pieces — like an organizational chart, but for work. Click any item to see what it contains.</div>
+    <div class="card" style="margin-top:4px;">
+      <h3>ERP Implementation — Work Breakdown Structure</h3>
+      <div class="wbs-tree" style="margin-top:14px;" id="wbs-tree"></div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-raci">
+    <div class="callout info"><div class="cl">What is a RACI?</div>RACI clarifies who does what on a project. R=Responsible (does the work), A=Accountable (owns the outcome), C=Consulted (gives input), I=Informed (kept updated). Every task should have exactly one A.</div>
+    <div class="card" style="margin-top:4px;">
+      <h3>ERP Implementation — RACI Matrix</h3>
+      <table class="raci-table" style="margin-top:4px;">
+        <thead><tr><th>Activity</th><th>PM</th><th>Business Lead</th><th>IT Lead</th><th>SAP Consultant</th><th>CFO / Sponsor</th></tr></thead>
+        <tbody>
+          <tr><td>Define project scope</td><td><span class="raci-pill raci-A">A</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-I">I</span></td></tr>
+          <tr><td>Configure SAP system</td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-A">A</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-I">I</span></td></tr>
+          <tr><td>Run User Acceptance Testing</td><td><span class="raci-pill raci-A">A</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-I">I</span></td></tr>
+          <tr><td>Approve go-live decision</td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-A">A</span></td></tr>
+          <tr><td>Data migration and cleansing</td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-A">A</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-I">I</span></td></tr>
+          <tr><td>Train end users</td><td><span class="raci-pill raci-A">A</span></td><td><span class="raci-pill raci-R">R</span></td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-I">I</span></td></tr>
+          <tr><td>Approve project budget</td><td><span class="raci-pill raci-C">C</span></td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-I">I</span></td><td><span class="raci-pill raci-A">A</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip" style="margin-top:12px;"><div class="cl">Key Rule</div>If a row has no A, nobody owns the outcome — it will drift. If a row has two A's, you will get conflict. One A per activity, always.</div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-risk">
+    <div class="callout info"><div class="cl">What is a Risk Register?</div>A Risk Register is a living list of things that could go wrong, how likely they are, how bad the impact would be, and what you will do about them. Updated weekly.</div>
+    <div class="card" style="margin-top:4px;">
+      <h3>ERP Implementation — Risk Register</h3>
+      <table class="risk-table" style="margin-top:4px;">
+        <thead><tr><th>ID</th><th>Risk Description</th><th>Probability</th><th>Impact</th><th>RAG</th><th>Owner</th><th>Mitigation Action</th></tr></thead>
+        <tbody>
+          <tr><td>R-01</td><td>Legacy data quality too poor for migration — duplicate vendor records, missing fields</td><td>High</td><td>Critical</td><td><span class="rag r"></span>Red</td><td>Finance Lead</td><td>Start data audit now; assign data cleansing team; run mock migration in week 10</td></tr>
+          <tr><td>R-02</td><td>Key business users unavailable during UAT — quarter-end workload conflict</td><td>Medium</td><td>High</td><td><span class="rag a"></span>Amber</td><td>PM / HR</td><td>Agree UAT dates in charter; ring-fence 3 weeks in business calendars; escalate if refused</td></tr>
+          <tr><td>R-03</td><td>Scope expanding — new requirements added after Explore phase ends</td><td>High</td><td>High</td><td><span class="rag a"></span>Amber</td><td>PM</td><td>Enforce change control process; all new requests go through formal Change Request form</td></tr>
+          <tr><td>R-04</td><td>SAP infrastructure not provisioned on time — delays system integration testing</td><td>Low</td><td>Medium</td><td><span class="rag g"></span>Green</td><td>IT Lead</td><td>Infrastructure checklist confirmed; weekly check-in with Basis team</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn" style="margin-top:12px;"><div class="cl">Common Mistake</div>A Risk Register that is never updated is useless. Red risks that stay red for weeks without action are a sign the PM is not managing — just recording. Review and update every week.</div>
+    </div>
+  </div>
+
+  <div class="tool-panel" id="tool-gantt">
+    <div class="callout info"><div class="cl">What is a Gantt Chart?</div>A Gantt chart shows your project schedule as a bar chart — what work happens when, how long it takes, and which tasks depend on others finishing first.</div>
+    <div class="card" style="margin-top:4px;">
+      <h3>ERP Implementation — Project Gantt (Simplified)</h3>
+      <div class="gantt-wrap"><table class="gantt-table" id="gantt-table"></table></div>
+      <div class="callout tip" style="margin-top:12px;"><div class="cl">Click any bar</div>Click a phase bar to see what's happening in that phase. The critical path is the longest chain of dependent tasks — if any of these slip, the go-live date moves.</div>
+      <div id="gantt-detail" style="display:none;background:var(--mid);border-radius:6px;padding:14px;margin-top:10px;font-size:13px;animation:fadeIn .2s;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- sub: Scenarios -->
+<div id="pmf-scenarios" class="sub-page">
+  <p class="sec-title">Real-World PM Scenarios</p>
+  <p class="sec-desc">Common situations you will face as a PM on an ERP or software project. Read the situation, then reveal how to handle it.</p>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 1: The CEO Keeps Adding Scope</h3><span class="sc-badge">Scope Control</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">You are 3 months into a 12-month SAP implementation. The CEO attends a demo and says "Can we also add the HR module? And can we include our subsidiary in Germany?" These were not in the original scope. The team is already at full capacity.</p>
+      <div class="sc-challenge">💬 What do you do? The CEO is the executive sponsor. You cannot just say no. But adding this scope will blow the budget and timeline.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>Never say yes or no immediately.</strong> Say: "I'll assess the impact and bring it back to you by end of week."<br><br>
+        <strong>Step 1 — Quantify the impact.</strong> Work with the team to estimate: How many weeks does HR module add? What does the Germany subsidiary require (language, legal, data)? What does this cost?<br><br>
+        <strong>Step 2 — Present a formal Change Request.</strong> Document the new scope, the cost impact (+$X), the schedule impact (+Y weeks), and the resource impact. Give the CEO the real numbers.<br><br>
+        <strong>Step 3 — Offer options.</strong> Option A: Add HR and Germany — budget increases by $X, go-live moves to Month 16. Option B: Add HR only — $Y increase, Month 14. Option C: Stick to original scope — deliver on time and budget as planned.<br><br>
+        <strong>The CEO decides with full information.</strong> Your job is not to block change — it is to make the cost of change visible so the right person can make an informed decision.
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 2: A Key Team Member Quits Mid-Project</h3><span class="sc-badge">Resource Risk</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">Your lead SAP FI consultant — the person who designed the entire financial accounting configuration — resigns with 2 weeks notice. You are 60% through the Realize phase. No one else on the team has the same depth of knowledge.</p>
+      <div class="sc-challenge">💬 What do you do? This is a critical resource risk becoming a live issue. The project's most complex workstream has lost its key person.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>Act immediately — do not wait to see how it plays out.</strong><br><br>
+        <strong>Step 1 — Knowledge transfer in the 2 weeks remaining.</strong> Have the departing consultant document every decision, every configuration, every open item. Record video walkthroughs. This is now the team's top priority.<br><br>
+        <strong>Step 2 — Escalate to your SI partner.</strong> If you are using a consulting firm (SI), escalate immediately. They contractually must provide a replacement. Push for someone with S/4HANA FI experience, not a junior swap.<br><br>
+        <strong>Step 3 — Assess the impact honestly.</strong> Will the replacement need 2–3 weeks to get up to speed? If yes, that is a schedule risk. Log it, quantify it, and bring it to the Steering Committee — do not absorb it silently.<br><br>
+        <strong>Step 4 — Identify a business-side backup.</strong> Your business FI lead should now spend more time reviewing configuration decisions. They become a second check during the transition period.
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 3: The Steering Committee Wants Weekly Reports but Never Reads Them</h3><span class="sc-badge">Stakeholder Mgmt</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">You have been sending a detailed 4-page weekly status report for 3 months. At each Steering Committee meeting, the executives ask questions that are already answered in the report. They are clearly not reading it — but they still demand you send it.</p>
+      <div class="sc-challenge">💬 What do you do? You are spending 4 hours a week producing a report nobody reads. Meanwhile, decisions are slow because executives are not absorbing project status.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>This is a communication design problem, not a reporting problem.</strong><br><br>
+        <strong>Step 1 — Change the format.</strong> Replace the 4-page report with a 1-page dashboard: 3 RAG indicators (Schedule, Budget, Risk), 3 bullets of what happened this week, 1 decision needed from the SteerCo. Executives read things that fit on one screen.<br><br>
+        <strong>Step 2 — Lead with the decision needed, not the status.</strong> The first thing on every report should be: "This week we need a decision on X." Executives engage when they know something requires them.<br><br>
+        <strong>Step 3 — Send it 24 hours before the meeting, not the morning of.</strong> Give them time to read it. Follow up with a 2-line email: "Report attached — one decision needed on data migration budget."<br><br>
+        <strong>Key insight:</strong> A PM who produces unread reports is not communicating — they are just documenting. Communication means the message was received and understood.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end pmf -->
+
+<!-- ════════════════ AGILE FUNDAMENTALS ════════════════ -->
+<div id="page-agile" class="page">
+
+<!-- sub: What is Agile? -->
+<div id="agile-whyagile" class="sub-page active">
+  <p class="sec-title">What is Agile?</p>
+  <p class="sec-desc">Agile is a way of working — not a single tool or process. It is a mindset built around delivering value in small, frequent steps rather than one big delivery at the end.</p>
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid var(--blue);">
+      <h3>The Problem Agile Solves</h3>
+      <p style="margin-bottom:10px;">Traditional projects plan everything upfront, then build for months, then deliver. By the time they deliver, the business has changed — and the software no longer fits.</p>
+      <div class="callout warn"><div class="cl">Classic Example</div>A company spends 2 years building a custom software system based on requirements written in year 1. When it launches, users say "this isn't what we needed anymore." Agile avoids this by delivering working software every 2–4 weeks and adjusting based on real feedback.</div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--purple);">
+      <h3>The 4 Agile Values (Agile Manifesto)</h3>
+      <p style="margin-bottom:12px;">Written in 2001, the Agile Manifesto defines what Agile teams prioritize:</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:var(--mid);border-radius:6px;padding:10px 12px;font-size:13px;"><strong>Individuals and interactions</strong> over processes and tools</div>
+        <div style="background:var(--mid);border-radius:6px;padding:10px 12px;font-size:13px;"><strong>Working software</strong> over comprehensive documentation</div>
+        <div style="background:var(--mid);border-radius:6px;padding:10px 12px;font-size:13px;"><strong>Customer collaboration</strong> over contract negotiation</div>
+        <div style="background:var(--mid);border-radius:6px;padding:10px 12px;font-size:13px;"><strong>Responding to change</strong> over following a plan</div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px;">Note: The right side still matters — but the left side is valued more.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Where Agile Is Used</h3>
+    <div class="g3" style="margin-top:12px;">
+      <div style="background:var(--mid);border-radius:8px;padding:14px;"><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:5px;">Software Development</div><div style="font-size:12px;color:var(--muted);">Building mobile apps, web platforms, and internal tools. Teams release new features every 2 weeks.</div></div>
+      <div style="background:var(--mid);border-radius:8px;padding:14px;"><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:5px;">SAP ERP Projects</div><div style="font-size:12px;color:var(--muted);">The SAP Activate "Realize" phase uses Agile sprints to configure, build, and test SAP modules incrementally.</div></div>
+      <div style="background:var(--mid);border-radius:8px;padding:14px;"><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:5px;">Business Transformation</div><div style="font-size:12px;color:var(--muted);">Large change programs use Agile to pilot changes in one business unit, learn, then roll out more broadly.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- sub: Scrum -->
+<div id="agile-scrum" class="sub-page">
+  <p class="sec-title">Scrum Framework</p>
+  <p class="sec-desc">Scrum is the most widely used Agile framework. It organizes work into fixed-length cycles called Sprints (usually 2 weeks). Click each element to learn more.</p>
+  <div class="g3" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid var(--blue);cursor:pointer;" onclick="toggleAcc('scrum-po')">
+      <h3>👤 Product Owner (PO)</h3>
+      <p>Represents the business. Decides what gets built and in what order. Owns the Product Backlog.</p>
+      <div id="scrum-po" style="display:none;margin-top:10px;font-size:12px;color:var(--text);line-height:1.6;animation:fadeIn .2s;"><strong>In an ERP project:</strong> The PO is typically the business process owner — e.g., the Finance Manager for the FI module. They prioritize which SAP features get configured first based on business value. They attend sprint reviews and accept or reject completed work.</div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--purple);cursor:pointer;" onclick="toggleAcc('scrum-sm')">
+      <h3>🛡 Scrum Master (SM)</h3>
+      <p>Facilitates the Scrum process. Removes blockers. Coaches the team. Does NOT manage people.</p>
+      <div id="scrum-sm" style="display:none;margin-top:10px;font-size:12px;color:var(--text);line-height:1.6;animation:fadeIn .2s;"><strong>In a software project:</strong> The Scrum Master runs the daily standup, sprint planning, retrospective, and sprint review ceremonies. If a developer is blocked waiting for a design decision, the SM escalates and resolves it — not by doing the work, but by unblocking the person who does.</div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--green);cursor:pointer;" onclick="toggleAcc('scrum-team')">
+      <h3>👥 Development Team</h3>
+      <p>Cross-functional team of 3–9 people who do the actual work each sprint. Self-organizing.</p>
+      <div id="scrum-team" style="display:none;margin-top:10px;font-size:12px;color:var(--text);line-height:1.6;animation:fadeIn .2s;"><strong>In an SAP project:</strong> The development team includes SAP functional consultants (who configure modules), ABAP developers (who write custom code), and testers. They collectively commit to what they can complete in a sprint — no manager assigns the work.</div>
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:4px;">Scrum Ceremonies</p>
+  <p class="sec-desc">Four events that structure every sprint. Together they take about 4–6 hours for a 2-week sprint.</p>
+  <div class="g4" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid var(--amber);"><h3>📋 Sprint Planning</h3><p style="font-size:12px;"><strong>When:</strong> Start of each sprint<br><strong>Duration:</strong> 2–4 hours<br><strong>Goal:</strong> Team selects items from the backlog they will complete this sprint and breaks them into tasks.<br><br><em>ERP example: Team commits to configuring vendor payment terms and completing 3 ABAP reports this sprint.</em></p></div>
+    <div class="card" style="border-top:4px solid var(--blue);"><h3>☀️ Daily Standup</h3><p style="font-size:12px;"><strong>When:</strong> Every day<br><strong>Duration:</strong> 15 minutes max<br><strong>3 questions:</strong> What did I do yesterday? What am I doing today? Any blockers?<br><br><em>Not a status report to the manager — it is team coordination. If it takes more than 15 minutes, something is wrong.</em></p></div>
+    <div class="card" style="border-top:4px solid var(--green);"><h3>🎯 Sprint Review</h3><p style="font-size:12px;"><strong>When:</strong> End of sprint<br><strong>Duration:</strong> 1–2 hours<br><strong>Goal:</strong> Team demos completed work to stakeholders. PO accepts or rejects.<br><br><em>ERP example: Consultant demos the configured Purchase Order approval workflow to the Procurement Manager.</em></p></div>
+    <div class="card" style="border-top:4px solid var(--purple);"><h3>🔄 Retrospective</h3><p style="font-size:12px;"><strong>When:</strong> End of sprint (after review)<br><strong>Duration:</strong> 1 hour<br><strong>3 questions:</strong> What went well? What didn't? What will we change?<br><br><em>The most important ceremony for team improvement. If you skip retros, you repeat the same problems every sprint.</em></p></div>
+  </div>
+
+  <p class="sec-title">Interactive Sprint Board</p>
+  <p class="sec-desc">A real sprint board for an SAP FI module configuration sprint. Items move left to right as work progresses.</p>
+  <div class="sprint-meta">
+    <div class="sprint-stat"><div class="sv">Sprint 4</div><div class="sl">Current Sprint</div></div>
+    <div class="sprint-stat"><div class="sv">2 weeks</div><div class="sl">Duration</div></div>
+    <div class="sprint-stat"><div class="sv">8</div><div class="sl">Story Points</div></div>
+    <div class="sprint-stat"><div class="sv">FI Module</div><div class="sl">Focus Area</div></div>
+  </div>
+  <div class="kanban-board">
+    <div class="kb-col">
+      <div class="kb-col-head">Backlog<div class="kb-count">3</div></div>
+      <div class="kb-card"><div class="kc-title">Configure dunning process</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF4FF;color:var(--blue);">FI-AR</span> 3 pts</div></div>
+      <div class="kb-card"><div class="kc-title">Set up tax codes for VAT</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF4FF;color:var(--blue);">FI</span> 2 pts</div></div>
+      <div class="kb-card"><div class="kc-title">Bank statement upload config</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF4FF;color:var(--blue);">FI</span> 2 pts</div></div>
+    </div>
+    <div class="kb-col">
+      <div class="kb-col-head">In Progress<div class="kb-count">2</div></div>
+      <div class="kb-card"><div class="kc-title">Configure GL account groups</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF4FF;color:var(--blue);">FI-GL</span> 2 pts · Arun</div></div>
+      <div class="kb-card"><div class="kc-title">AP payment run configuration</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF4FF;color:var(--blue);">FI-AP</span> 3 pts · Sara</div></div>
+    </div>
+    <div class="kb-col">
+      <div class="kb-col-head">In Review<div class="kb-count">1</div></div>
+      <div class="kb-card" style="border-left:3px solid var(--amber);"><div class="kc-title">Vendor master data fields</div><div class="kc-meta"><span class="kc-tag" style="background:#FFF4E0;color:#8a5c00;">Pending PO</span> 2 pts</div></div>
+    </div>
+    <div class="kb-col">
+      <div class="kb-col-head">Done<div class="kb-count">3</div></div>
+      <div class="kb-card" style="opacity:.7;"><div class="kc-title">Chart of accounts setup</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF8F0;color:#2d7a4a;">✓ Done</span></div></div>
+      <div class="kb-card" style="opacity:.7;"><div class="kc-title">Company code configuration</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF8F0;color:#2d7a4a;">✓ Done</span></div></div>
+      <div class="kb-card" style="opacity:.7;"><div class="kc-title">Fiscal year variant setup</div><div class="kc-meta"><span class="kc-tag" style="background:#EBF8F0;color:#2d7a4a;">✓ Done</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- sub: Kanban -->
+<div id="agile-kanban" class="sub-page">
+  <p class="sec-title">Kanban</p>
+  <p class="sec-desc">Kanban is an Agile method focused on visualizing work and limiting how much is in progress at once. Unlike Scrum, there are no sprints — work flows continuously. Used widely in IT support and software maintenance teams.</p>
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card"><h3>Kanban Core Rules</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">1</div><div style="font-size:13px;"><strong>Visualize the work:</strong> Every task is a card on a board. Nothing invisible.</div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">2</div><div style="font-size:13px;"><strong>Limit WIP (Work in Progress):</strong> Each column has a max number of cards. When a column is full, the team must finish before starting new work.</div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">3</div><div style="font-size:13px;"><strong>Manage flow:</strong> The goal is smooth, predictable movement of cards from left to right with no bottlenecks.</div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><div style="background:var(--blue);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">4</div><div style="font-size:13px;"><strong>Continuous delivery:</strong> Cards move to Done as they are completed — no waiting for sprint end.</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>When to Use Kanban vs Scrum</h3>
+      <table style="margin-top:10px;font-size:13px;">
+        <thead><tr><th>Use Kanban when…</th><th>Use Scrum when…</th></tr></thead>
+        <tbody>
+          <tr><td>Work arrives unpredictably (support tickets, bugs)</td><td>Work is planned in advance (feature development)</td></tr>
+          <tr><td>No fixed team commitments per cycle</td><td>Team commits to a sprint goal</td></tr>
+          <tr><td>Continuous delivery is needed</td><td>Regular demos to stakeholders are valuable</td></tr>
+          <tr><td>IT Operations, Helpdesk, Maintenance</td><td>Product teams, ERP build phases</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="sec-title" style="margin-top:4px;">Interactive Kanban Board</p>
+  <p class="sec-desc">A software development team's Kanban board. WIP limits are shown in brackets — when a column is at its limit, the team must finish work before pulling new items in.</p>
+  <div class="kanban-simple">
+    <div class="ks-col"><div class="ks-head" style="background:#2C3E50;">Backlog<span class="wip-badge">∞</span></div>
+      <div class="ks-card">User login with 2FA</div>
+      <div class="ks-card">Export reports to PDF</div>
+      <div class="ks-card">Dashboard performance fix</div>
+      <div class="ks-card">Mobile app push notifications</div>
+    </div>
+    <div class="ks-col"><div class="ks-head" style="background:var(--blue);">Analysis<span class="wip-badge">WIP:2</span></div>
+      <div class="ks-card" style="border-left:3px solid var(--blue);">Password reset flow</div>
+      <div class="ks-card" style="border-left:3px solid var(--blue);">API rate limiting</div>
+    </div>
+    <div class="ks-col"><div class="ks-head" style="background:var(--purple);">Development<span class="wip-badge">WIP:3</span></div>
+      <div class="ks-card" style="border-left:3px solid var(--purple);">Search autocomplete</div>
+      <div class="ks-card" style="border-left:3px solid var(--purple);">Bulk data import</div>
+    </div>
+    <div class="ks-col"><div class="ks-head" style="background:var(--amber);color:var(--navy);">Testing<span class="wip-badge" style="color:var(--navy);">WIP:2</span></div>
+      <div class="ks-card" style="border-left:3px solid var(--amber);">Email notification system</div>
+      <div class="ks-card" style="border-left:3px solid var(--amber);border-color:var(--red);background:#FFF8F8;">Role-based access <span style="color:var(--red);font-size:10px;font-weight:700;">BLOCKED</span></div>
+    </div>
+    <div class="ks-col"><div class="ks-head" style="background:var(--green);">Done<span class="wip-badge">∞</span></div>
+      <div class="ks-card" style="opacity:.65;">User profile page</div>
+      <div class="ks-card" style="opacity:.65;">File upload feature</div>
+      <div class="ks-card" style="opacity:.65;">Audit log</div>
+    </div>
+  </div>
+  <div class="callout warn" style="margin-top:12px;"><div class="cl">Spot the problem</div>The "Role-based access" card in Testing is blocked. In Kanban, a blocked card stops the flow. The team should immediately swarm this blocker — it is more important than starting new work from the backlog.</div>
+</div>
+
+<!-- sub: Compare -->
+<div id="agile-compare" class="sub-page">
+  <p class="sec-title">Agile vs. Waterfall vs. Hybrid</p>
+  <p class="sec-desc">There is no universally "best" approach. The right choice depends on the project type, how well requirements are known upfront, and how often the business needs to see results.</p>
+  <div class="card" style="margin-bottom:18px;">
+    <table class="compare-table">
+      <thead>
+        <tr><th class="th-label">Dimension</th><th class="th-water">Waterfall</th><th class="th-agile">Agile (Scrum)</th><th class="th-hybrid">Hybrid</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Planning</strong></td><td>All upfront — detailed plan before work starts</td><td>Just enough — plan the current sprint in detail, future sprints loosely</td><td>High-level plan upfront, sprint-level detail per phase</td></tr>
+        <tr><td><strong>Requirements</strong></td><td>Fixed at the start — changes are expensive</td><td>Expected to evolve — changes welcomed between sprints</td><td>Core requirements fixed; features prioritized iteratively</td></tr>
+        <tr><td><strong>Delivery</strong></td><td>One delivery at the end of the project</td><td>Working product every 2–4 weeks</td><td>Phased deliveries with agile build cycles per phase</td></tr>
+        <tr><td><strong>Stakeholder involvement</strong></td><td>High at start (requirements) and end (UAT)</td><td>Continuous — sprint reviews every 2 weeks</td><td>Regular checkpoints per phase milestone</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Construction, infrastructure, manufacturing — fixed specifications, low uncertainty</td><td>Software products, app development — high uncertainty, frequent change</td><td>SAP implementations, digital transformations — structured phases + iterative build</td></tr>
+        <tr><td><strong>Risk</strong></td><td>Risk surfaces late (at delivery)</td><td>Risk surfaces early (each sprint)</td><td>Balanced — phase gates control risk, sprints adapt within phases</td></tr>
+        <tr><td><strong>Real Example</strong></td><td>Building a factory — every detail designed before construction begins</td><td>Building a mobile banking app — features adjusted based on user feedback each release</td><td>SAP Activate — structured phases (Explore, Realize) with Agile sprints inside Realize</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip"><div class="cl">Key Insight for SAP Projects</div>SAP Activate is a Hybrid methodology. Phases like Discover, Prepare, and Explore are Waterfall-style (structured, sequential). The Realize phase switches to Agile sprints for configuration and development. Understanding both approaches makes you a much more effective SAP PM.</div>
+</div>
+
+<!-- sub: Agile Scenarios -->
+<div id="agile-ascenarios" class="sub-page">
+  <p class="sec-title">Agile Real-World Scenarios</p>
+  <p class="sec-desc">Common Agile situations from software development and SAP implementation teams.</p>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 1: The Sprint Backlog Keeps Growing</h3><span class="sc-badge">Scrum / Scope</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">You are the Scrum Master on an SAP project. It is day 5 of a 10-day sprint. The Product Owner keeps adding new items directly to the sprint board — bypassing the backlog. The team is now at 140% capacity. The sprint goal is at risk.</p>
+      <div class="sc-challenge">💬 What do you do? The PO is adding mid-sprint. The team is overloaded. The sprint goal will be missed.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>This is a sprint scope protection issue — one of the Scrum Master's primary responsibilities.</strong><br><br>
+        <strong>Step 1 — Protect the sprint.</strong> Politely but firmly remind the PO: the sprint backlog is locked after sprint planning. New items go to the Product Backlog and are planned in the next sprint. This is not a bureaucratic rule — it protects the team's ability to deliver what they committed.<br><br>
+        <strong>Step 2 — If the new items are genuinely urgent</strong>, the PO and team can renegotiate: remove something of equal size from the current sprint to make room. The sprint does not absorb additional work without removing something else.<br><br>
+        <strong>Step 3 — Address the root cause in the retrospective.</strong> Why is the PO adding mid-sprint? Is the backlog not refined enough? Are stakeholders bypassing the PO and going direct to the team? Fix the upstream process.
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 2: The Team Demos Incomplete Work at the Sprint Review</h3><span class="sc-badge">Definition of Done</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">At the Sprint Review, the development team demos a feature that "works in the dev environment" but hasn't been tested, hasn't been reviewed by the business, and has 3 known bugs. The PO is being pressured to accept it so the sprint looks successful.</p>
+      <div class="sc-challenge">💬 What do you do? The team wants credit for the work. The PO is under pressure. But accepting unfinished work creates hidden debt.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>Do not accept it. This is what the Definition of Done (DoD) is for.</strong><br><br>
+        The Definition of Done is a checklist agreed by the team that defines what "complete" means. If the feature hasn't passed testing, it is not done — regardless of pressure.<br><br>
+        <strong>Step 1 — The PO should not accept the work.</strong> It carries over to the next sprint as "in progress," not counted as complete. The team's velocity is lower this sprint — and that is accurate.<br><br>
+        <strong>Step 2 — Investigate why.</strong> Was the task too large for one sprint? Were there unexpected blockers? Was testing capacity insufficient? The retrospective should produce a concrete action.<br><br>
+        <strong>Key insight:</strong> Accepting half-done work as "done" is one of the most damaging habits in Agile teams. It creates technical debt, hides real progress, and means the product is never actually ready.
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 3: A Senior Stakeholder Bypasses the Product Owner</h3><span class="sc-badge">PO Authority</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">The VP of Sales goes directly to the development team and asks them to "just quickly add" a custom sales dashboard this sprint. The team, not wanting to say no to a VP, starts working on it. The Product Owner finds out at the daily standup.</p>
+      <div class="sc-challenge">💬 What do you do? The team is now working on unauthorized work. The VP has bypassed governance. The sprint goal is at risk.</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer">
+        <strong>This is a governance issue that the Scrum Master and Product Owner must address together — and quickly.</strong><br><br>
+        <strong>Step 1 — Stop the unauthorized work immediately.</strong> The team pauses the dashboard work. Not because the VP's request is unimportant — but because it was not prioritized through the proper channel.<br><br>
+        <strong>Step 2 — The PO meets with the VP.</strong> The VP's request goes into the Product Backlog and is properly estimated and prioritized. If it is genuinely high priority, it will come into the very next sprint.<br><br>
+        <strong>Step 3 — Clarify the process with the team.</strong> The development team should route all requests through the PO — regardless of who asks. The Scrum Master coaches the team: "If a stakeholder asks you to do something directly, say 'please raise it with our Product Owner and we'll get it prioritized.'"<br><br>
+        <strong>Underlying issue:</strong> If this keeps happening, the PO does not have enough organizational authority. The project sponsor may need to formally communicate the team's process to senior stakeholders.
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end agile -->
+
+<!-- ════════════════ SAP PROJECT MANAGEMENT ════════════════ -->
+<div id="page-sap" class="page">
+
+<!-- sub: What is SAP? -->
+<div id="sap-whatsap" class="sub-page active">
+  <p class="sec-title">What is SAP?</p>
+  <p class="sec-desc">SAP is the world's largest enterprise software company. SAP software helps organizations manage their business processes — finance, procurement, manufacturing, sales, and HR — in one connected system.</p>
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card" style="border-top:4px solid var(--blue);">
+      <h3>Before SAP</h3>
+      <p style="margin-bottom:10px;">A typical company with no ERP system:</p>
+      <ul style="padding-left:18px;">
+        <li style="font-size:13px;margin-bottom:5px;">Finance uses Excel for accounting</li>
+        <li style="font-size:13px;margin-bottom:5px;">Warehouse uses a separate inventory system</li>
+        <li style="font-size:13px;margin-bottom:5px;">Sales has their own CRM</li>
+        <li style="font-size:13px;margin-bottom:5px;">HR uses a different payroll tool</li>
+        <li style="font-size:13px;">Nobody's data connects — reports require manual merging of multiple spreadsheets</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amber);">
+      <h3>After SAP S/4HANA</h3>
+      <p style="margin-bottom:10px;">All processes in one integrated system:</p>
+      <ul style="padding-left:18px;">
+        <li style="font-size:13px;margin-bottom:5px;">A purchase order in Procurement automatically creates a financial liability in Finance</li>
+        <li style="font-size:13px;margin-bottom:5px;">A sales order triggers a warehouse delivery AND a billing document</li>
+        <li style="font-size:13px;margin-bottom:5px;">Payroll posts costs directly to the correct cost centers</li>
+        <li style="font-size:13px;margin-bottom:5px;">Real-time reporting across all departments — no data merging needed</li>
+        <li style="font-size:13px;">One login, one system, one source of truth</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout info"><div class="cl">Why SAP Projects Are Complex</div>Implementing SAP affects every department in the organization simultaneously. It changes how people work, what data they enter, and which reports they use. A typical SAP S/4HANA implementation takes 12–24 months, costs millions of dollars, and requires a dedicated project team of 20–100+ people. Getting it right demands strong project management — which is why the PM role on an SAP program is critical.</div>
+  <div class="g3" style="margin-top:18px;">
+    <div class="card"><h3>SAP S/4HANA</h3><p>The latest generation of SAP's core ERP platform. Runs on the HANA in-memory database for real-time processing. This is what most organizations are implementing or migrating to today.</p></div>
+    <div class="card"><h3>RISE with SAP</h3><p>SAP's bundled cloud migration package. Includes S/4HANA Cloud, hosting, Build Work Zone portal, and BTP credits. The most common path for organizations moving to SAP cloud.</p></div>
+    <div class="card"><h3>SAP BTP</h3><p>Business Technology Platform — SAP's cloud platform for integration, extension, analytics, and the Build Work Zone digital workplace. Think of it as the "extension layer" around S/4HANA.</p></div>
+  </div>
+</div>
+
+<!-- sub: SAP Activate -->
+<div id="sap-activate" class="sub-page">
+  <p class="sec-title">SAP Activate Methodology</p>
+  <p class="sec-desc">SAP Activate is SAP's official implementation framework — a roadmap of six phases from business case to go-live and beyond. Click any phase to expand the details.</p>
+  <div class="timeline">
+    <div class="phase-block" onclick="togglePhase('ph1')"><div class="phase-top p1t"><span class="phase-num">01</span><span class="phase-name">Discover</span></div><div class="phase-arrow p1a"></div><div class="phase-body">Business case, value discovery, fit-to-standard demo</div></div>
+    <div class="phase-block" onclick="togglePhase('ph2')"><div class="phase-top p2t"><span class="phase-num">02</span><span class="phase-name">Prepare</span></div><div class="phase-arrow p2a"></div><div class="phase-body">Project setup, governance, infrastructure, team onboarding</div></div>
+    <div class="phase-block" onclick="togglePhase('ph3')"><div class="phase-top p3t"><span class="phase-num">03</span><span class="phase-name">Explore</span></div><div class="phase-arrow p3a"></div><div class="phase-body">Fit-to-standard workshops, solution design, backlog creation</div></div>
+    <div class="phase-block" onclick="togglePhase('ph4')"><div class="phase-top p4t"><span class="phase-num">04</span><span class="phase-name">Realize</span></div><div class="phase-arrow p4a"></div><div class="phase-body">Agile sprints: configure, build, test — SIT and UAT</div></div>
+    <div class="phase-block" onclick="togglePhase('ph5')"><div class="phase-top p5t"><span class="phase-num">05</span><span class="phase-name">Deploy</span></div><div class="phase-arrow p5a"></div><div class="phase-body">Cutover, data migration, go-live</div></div>
+    <div class="phase-block" onclick="togglePhase('ph6')"><div class="phase-top p6t"><span class="phase-num">06</span><span class="phase-name">Run</span></div><div class="phase-arrow p6a"></div><div class="phase-body">Hypercare, stabilization, support handover, KPI tracking</div></div>
+  </div>
+  <div id="ph1" class="phase-detail"><h3>Phase 1: Discover — Building the Business Case</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Value discovery workshops</li><li>Fit-to-standard system demo</li><li>Business case development</li><li>High-level scope definition</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Business case document</li><li>High-level scope statement</li><li>Executive sponsor alignment</li><li>Preliminary project charter</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Establish sponsor engagement</li><li>Align on success criteria</li><li>Avoid over-committing scope</li><li>Set realistic timeline expectations</li></ul></div></div><div class="callout warn" style="margin-top:12px;"><div class="cl">Beginner Pitfall</div>The SAP demo in Discover shows the system at its best. Business stakeholders see it and assume customization will be minimal. Your job as PM is to set expectations early: the demo shows what SAP can do, not what your specific configured system will look like.</div></div>
+  <div id="ph2" class="phase-detail"><h3>Phase 2: Prepare — Setting Up for Success</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Project governance setup</li><li>PMO establishment</li><li>Infrastructure provisioning</li><li>Team onboarding</li><li>Project plan development</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Project charter</li><li>RACI matrix</li><li>Governance model</li><li>Master project schedule</li><li>RAID log initialized</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Get governance right — hard to fix later</li><li>Ensure all workstream leads are named</li><li>Establish meeting cadence immediately</li><li>Baseline the budget</li></ul></div></div><div class="callout warn" style="margin-top:12px;"><div class="cl">Beginner Pitfall</div>Skipping Prepare to "get to the real work" creates compounding problems. Teams that rush governance spend twice as long managing escalations later. The charter and RACI are the program's operating system — not optional paperwork.</div></div>
+  <div id="ph3" class="phase-detail"><h3>Phase 3: Explore — Designing the Solution</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Fit-to-standard workshops</li><li>Process design sessions</li><li>Fit-gap analysis</li><li>RICEF identification</li><li>Data migration scoping</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Fit-gap analysis document</li><li>Solution design docs per module</li><li>RICEF catalog with estimates</li><li>Data migration object list</li><li>Confirmed project backlog</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Control scope — challenge every gap</li><li>Get business sign-off on every decision</li><li>Start data migration planning NOW</li><li>Estimate RICEF effort honestly</li></ul></div></div><div class="callout info" style="margin-top:12px;"><div class="cl">What is RICEF?</div>RICEF stands for Reports, Interfaces, Conversions, Enhancements, Forms — the five types of custom development items in an SAP project. Each one adds cost, time, and testing effort. A project that enters Realize with 80 RICEFs when the plan assumed 30 is in serious trouble.</div></div>
+  <div id="ph4" class="phase-detail"><h3>Phase 4: Realize — Building and Testing</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Agile sprint-based configuration</li><li>RICEF development</li><li>System Integration Testing (SIT)</li><li>User Acceptance Testing (UAT)</li><li>Training material development</li><li>Data migration mock loads</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Configured SAP system</li><li>Completed RICEF objects</li><li>SIT and UAT results</li><li>Training curriculum</li><li>Migration mock load results</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Track defect backlog ruthlessly</li><li>Do not let UAT slip — it compresses Deploy</li><li>Run data migration mocks early</li><li>Measure sprint velocity vs. plan</li></ul></div></div><div class="callout warn" style="margin-top:12px;"><div class="cl">Beginner Pitfall</div>UAT is the most mismanaged phase on SAP programs. Business users are given unfamiliar systems and asked to sign off quickly. Real UAT means business users test their own scenarios — not tick boxes on a consultant's test script. If users cannot explain what they are validating, the sign-off means nothing.</div></div>
+  <div id="ph5" class="phase-detail"><h3>Phase 5: Deploy — Going Live</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Final data migration execution</li><li>Cutover activities per runbook</li><li>User training delivery</li><li>Go/No-Go decision</li><li>Production go-live</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Cutover plan and runbook</li><li>Go-live readiness report</li><li>Migration reconciliation results</li><li>Training completion report</li><li>SteerCo go/no-go sign-off</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Rehearse the cutover at least twice</li><li>Maintain a clear go/no-go criteria list</li><li>Know your fallback plan</li><li>Communicate extensively to end users</li></ul></div></div><div class="callout warn" style="margin-top:12px;"><div class="cl">Beginner Pitfall</div>The go-live decision under pressure is the hardest moment in any SAP program. Executives want the date; the team sees open risks. The PM's job is to present an honest readiness picture — not to tell leaders what they want to hear. A bad go-live is far more expensive than a 4-week delay.</div></div>
+  <div id="ph6" class="phase-detail"><h3>Phase 6: Run — Stabilizing the System</h3><div class="pd-grid"><div class="pd-col"><h4>Key Activities</h4><ul><li>Hypercare support (war room)</li><li>Issue triage and resolution</li><li>Performance monitoring</li><li>Support transition to AMS</li><li>Lessons learned capture</li></ul></div><div class="pd-col"><h4>Key Deliverables</h4><ul><li>Hypercare report (weekly)</li><li>Issue log and resolution status</li><li>KPI tracking dashboard</li><li>Lessons learned document</li><li>AMS handover documentation</li></ul></div><div class="pd-col"><h4>PM Focus</h4><ul><li>Maintain war room for first 2–4 weeks</li><li>Do not dismantle the team too early</li><li>Document what you wish you had known</li><li>Measure actual vs. expected benefits</li></ul></div></div><div class="callout warn" style="margin-top:12px;"><div class="cl">Beginner Pitfall</div>Hypercare is consistently underfunded. Teams declare victory on go-live day and start leaving before the system is stable. Keep your best consultants engaged for at least 30 days post go-live. The first month-end close in a new SAP system always surfaces surprises.</div></div>
+</div>
+
+<!-- sub: Modules -->
+<div id="sap-modules" class="sub-page">
+  <p class="sec-title">Key SAP Modules</p>
+  <p class="sec-desc">SAP S/4HANA is organized into functional modules — each covering a different business area. Click any module to explore its scope, key processes, and a real example.</p>
+  <div class="mod-grid" id="mod-grid"></div>
+  <div id="mod-detail-panel" class="mod-detail"></div>
+</div>
+
+<!-- sub: Governance & RAID -->
+<div id="sap-governance" class="sub-page">
+  <p class="sec-title">Program Governance</p>
+  <p class="sec-desc">Governance is the decision-making structure of your project. Without it, decisions stall, conflicts escalate, and problems become crises. Here is how a typical SAP program is governed.</p>
+  <div class="card" style="margin-bottom:20px;">
+    <h3>Project Organization</h3>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:16px;">
+      <div style="background:var(--navy);color:#fff;border-radius:6px;padding:10px 24px;font-size:13px;font-weight:700;">Executive Sponsor</div>
+      <div style="width:2px;height:20px;background:var(--blue);"></div>
+      <div style="background:var(--blue);color:#fff;border-radius:6px;padding:10px 24px;font-size:13px;font-weight:700;">Steering Committee</div>
+      <div style="width:2px;height:20px;background:var(--blue);"></div>
+      <div style="background:var(--blue);color:#fff;border-radius:6px;padding:10px 24px;font-size:13px;font-weight:700;">Program Manager (You)</div>
+      <div style="width:2px;height:20px;background:var(--blue);"></div>
+      <div style="height:2px;background:var(--blue);width:70%;"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+        <div style="background:var(--mid);border:1px solid var(--blue);color:var(--navy);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;">FI/CO Lead</div>
+        <div style="background:var(--mid);border:1px solid var(--blue);color:var(--navy);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;">MM/SD Lead</div>
+        <div style="background:var(--mid);border:1px solid var(--blue);color:var(--navy);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;">Tech/Basis Lead</div>
+        <div style="background:var(--mid);border:1px solid var(--blue);color:var(--navy);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;">Change Mgmt Lead</div>
+        <div style="background:var(--mid);border:1px solid var(--blue);color:var(--navy);border-radius:6px;padding:8px 14px;font-size:12px;font-weight:600;">Data Migration Lead</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card"><h3>Meeting Cadence</h3>
+      <table style="margin-top:10px;"><thead><tr><th>Meeting</th><th>Frequency</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Steering Committee</td><td>Bi-weekly</td><td>Exec + SLT</td></tr>
+        <tr><td>Program Status</td><td>Weekly</td><td>All leads</td></tr>
+        <tr><td>Workstream Standups</td><td>Daily</td><td>Functional teams</td></tr>
+        <tr><td>Risk & Issue Review</td><td>Weekly</td><td>PM + leads</td></tr>
+        <tr><td>Phase Gate Review</td><td>End of phase</td><td>SteerCo + PM</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h3>Escalation Levels</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <div style="background:var(--mid);border-radius:6px;padding:10px;border-left:4px solid var(--green);"><div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;margin-bottom:3px;">Level 1 — Workstream</div><div style="font-size:12px;">Resolved within the team in 24 hours</div></div>
+        <div style="background:var(--mid);border-radius:6px;padding:10px;border-left:4px solid var(--amber);"><div style="font-size:11px;font-weight:700;color:#8a5c00;text-transform:uppercase;margin-bottom:3px;">Level 2 — Program Manager</div><div style="font-size:12px;">Cross-team conflicts, scope decisions, resource issues</div></div>
+        <div style="background:var(--mid);border-radius:6px;padding:10px;border-left:4px solid var(--red);"><div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:3px;">Level 3 — Steering Committee</div><div style="font-size:12px;">Budget changes, go/no-go, unresolvable conflicts</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="sec-title" style="margin-bottom:8px;">RAID Log</p>
+  <p class="sec-desc">Risks, Assumptions, Issues, Dependencies. The living health record of your program — updated every week.</p>
+  <div class="raid-tabs">
+    <button class="raid-tab active" onclick="showRaid('r',this)">Risks</button>
+    <button class="raid-tab" onclick="showRaid('i',this)">Issues</button>
+    <button class="raid-tab" onclick="showRaid('a',this)">Assumptions</button>
+    <button class="raid-tab" onclick="showRaid('d',this)">Dependencies</button>
+  </div>
+  <div id="raid-r" class="raid-panel active"><table><thead><tr><th>ID</th><th>Description</th><th>Probability</th><th>Impact</th><th>RAG</th><th>Owner</th><th>Mitigation</th></tr></thead><tbody>
+    <tr><td>R-01</td><td>Legacy data quality issues delay cutover</td><td>High</td><td>Critical</td><td><span class="rag r"></span>Red</td><td>Finance Lead</td><td>Start data cleansing in Explore; run mock loads in Realize</td></tr>
+    <tr><td>R-02</td><td>Business users unavailable during UAT</td><td>Medium</td><td>High</td><td><span class="rag a"></span>Amber</td><td>PM / Sponsor</td><td>Agree dates in charter; ring-fence in business calendars</td></tr>
+    <tr><td>R-03</td><td>RICEF scope grows beyond estimate</td><td>Medium</td><td>High</td><td><span class="rag a"></span>Amber</td><td>PM</td><td>Strict change control; weekly RICEF status tracking</td></tr>
+    <tr><td>R-04</td><td>SAP infrastructure not ready for SIT</td><td>Low</td><td>Medium</td><td><span class="rag g"></span>Green</td><td>IT Lead</td><td>Infrastructure checklist in Prepare; weekly infra review</td></tr>
+  </tbody></table></div>
+  <div id="raid-i" class="raid-panel"><table><thead><tr><th>ID</th><th>Description</th><th>Severity</th><th>Owner</th><th>Resolution Plan</th><th>Target Close</th></tr></thead><tbody>
+    <tr><td>I-01</td><td>PO approval workflow not working in SIT — bypassing approval matrix</td><td>Critical</td><td>MM Lead</td><td>Config defect — SAP support raised; workaround documented</td><td>Week 20</td></tr>
+    <tr><td>I-02</td><td>Finance users unavailable for UAT due to month-end close</td><td>High</td><td>PM</td><td>Escalated to CFO; UAT window shifted by 2 weeks</td><td>Resolved</td></tr>
+  </tbody></table></div>
+  <div id="raid-a" class="raid-panel"><table><thead><tr><th>ID</th><th>Assumption</th><th>Owner</th><th>Validated?</th><th>Impact if Wrong</th></tr></thead><tbody>
+    <tr><td>A-01</td><td>Existing chart of accounts will be used without restructuring</td><td>CFO</td><td>Yes — Week 3</td><td>Major FI rework; 6–8 week schedule impact</td></tr>
+    <tr><td>A-02</td><td>Only 2 company codes in scope for Phase 1</td><td>PM</td><td>Yes — in scope doc</td><td>Budget overrun if additional companies added</td></tr>
+    <tr><td>A-03</td><td>Third-party WMS integrates via standard SAP IDoc</td><td>Tech Lead</td><td>Not yet — assessment due Week 8</td><td>Custom interface needed; 4–6 weeks additional effort</td></tr>
+  </tbody></table></div>
+  <div id="raid-d" class="raid-panel"><table><thead><tr><th>ID</th><th>Dependency</th><th>Dependent On</th><th>Due</th><th>Status</th></tr></thead><tbody>
+    <tr><td>D-01</td><td>SAP production sizing approved before Basis procurement</td><td>IT Infrastructure</td><td>Week 6</td><td><span class="rag g"></span>On track</td></tr>
+    <tr><td>D-02</td><td>Vendor master cleansing complete before data migration mock 1</td><td>Procurement Team</td><td>Week 22</td><td><span class="rag a"></span>At risk — 40% complete</td></tr>
+    <tr><td>D-03</td><td>Change freeze on legacy system for cutover window</td><td>IT Operations</td><td>Week 42</td><td><span class="rag a"></span>Approval pending</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- sub: BTP & Work Zone -->
+<div id="sap-btp" class="sub-page">
+  <p class="sec-title">SAP BTP & Build Work Zone</p>
+  <p class="sec-desc">SAP Business Technology Platform (BTP) is the cloud layer that sits around S/4HANA. Build Work Zone is the user-facing digital workplace — the single portal where employees access all SAP apps. As a PM, you need to understand both because they often appear as workstreams in your SAP program.</p>
+  <div class="callout info" style="margin-bottom:20px;"><div class="cl">Why a PM Needs to Know This</div>Build Work Zone is not just an IT topic. It requires change management (users adopting a new portal), governance (who configures which pages for which roles), and integration work (connecting Work Zone to each SAP backend). These are PM responsibilities.</div>
+
+  <p class="sec-title" style="margin-bottom:8px;">SAP BTP Layers</p>
+  <p class="sec-desc">Click any layer to understand what it does and how it relates to your SAP program.</p>
+  <div class="btp-stack">
+    <div class="btp-layer" style="background:var(--purple);" onclick="toggleBTP('b1')"><div><div class="lt">SAP Build Suite</div><div class="ls">Build Work Zone · Build Apps · Build Process Automation · Build Code</div></div><span class="ltag">Applications</span></div>
+    <div class="btp-detail" id="b1"><h4>SAP Build Suite — The No-Code/Low-Code Layer</h4><div class="btp-dg"><div class="btp-dc"><h5>Build Work Zone</h5><ul><li>Digital workplace portal</li><li>Unified Fiori launchpad</li><li>Team workspaces (Advanced Edition)</li><li>Content federation from SAP backends</li><li>Included in RISE with SAP (Standard Ed.)</li></ul></div><div class="btp-dc"><h5>Build Apps</h5><ul><li>Visual no-code app builder</li><li>Mobile and web apps</li><li>Deploy directly into Work Zone pages</li><li>Formerly SAP AppGyver</li></ul></div><div class="btp-dc"><h5>Build Process Automation</h5><ul><li>Workflow automation</li><li>RPA bots for repetitive tasks</li><li>Approval workflows in Work Zone inbox</li><li>Formerly SAP Intelligent RPA</li></ul></div></div></div>
+
+    <div class="btp-layer" style="background:var(--blue);" onclick="toggleBTP('b2')"><div><div class="lt">Integration Suite</div><div class="ls">Cloud Integration · API Management · Event Mesh</div></div><span class="ltag">Integration</span></div>
+    <div class="btp-detail" id="b2"><h4>Integration Suite — Connecting SAP to Everything</h4><div class="btp-dg"><div class="btp-dc"><h5>Cloud Integration (CPI)</h5><ul><li>Pre-built integration flows (iFlows)</li><li>SAP-to-SAP and SAP-to-third-party</li><li>B2B messaging and EDI</li></ul></div><div class="btp-dc"><h5>API Management</h5><ul><li>Publish and govern APIs</li><li>Rate limiting and security policies</li><li>Work Zone Cards consume APIs here</li></ul></div><div class="btp-dc"><h5>Event Mesh</h5><ul><li>Real-time event-driven integration</li><li>Decouples SAP systems from extensions</li><li>Feeds live data into Work Zone UI Cards</li></ul></div></div></div>
+
+    <div class="btp-layer" style="background:var(--amber);color:var(--navy);" onclick="toggleBTP('b3')"><div><div class="lt" style="color:var(--navy);">Foundation Services</div><div class="ls" style="color:rgba(0,0,0,.65);">Identity (IAS/IPS) · Destination Service · Cloud Connector · Connectivity</div></div><span class="ltag" style="background:rgba(0,0,0,.15);color:var(--navy);">Platform</span></div>
+    <div class="btp-detail" id="b3"><h4>Foundation Services — The Invisible Infrastructure</h4><div class="btp-dg"><div class="btp-dc"><h5>Identity (IAS/IPS)</h5><ul><li>IAS: Single Sign-On for Work Zone</li><li>IPS: Syncs users from Azure AD / LDAP</li><li>All Work Zone users authenticated via IAS</li></ul></div><div class="btp-dc"><h5>Destination Service</h5><ul><li>Stores connection configs to backend SAP systems</li><li>Work Zone uses destinations to connect to S/4HANA, Ariba, etc.</li><li>Misconfigured destinations = blank tiles</li></ul></div><div class="btp-dc"><h5>Cloud Connector</h5><ul><li>Required for on-premise SAP systems</li><li>Secure outbound tunnel — no open firewall ports</li><li>PM note: setup often underestimated (2–3 weeks)</li></ul></div></div></div>
+  </div>
+
+  <div style="margin-top:24px;">
+    <p class="sec-title" style="margin-bottom:8px;">Build Work Zone: Standard vs. Advanced</p>
+    <p class="sec-desc">The most important decision in a Work Zone project. Choose the wrong edition before go-live and retrofitting is painful.</p>
+    <div class="ed-grid">
+      <div class="ed-card std"><div class="ed-head"><h3>Standard Edition</h3><p>Included in RISE with SAP. IT-managed portal.</p></div>
+      <div class="ed-body">
+        <div class="feat"><div class="fc y">✓</div><div class="ft">Unified Fiori Launchpad <small>One entry point for all SAP Fiori apps</small></div></div>
+        <div class="feat"><div class="fc y">✓</div><div class="ft">Content Federation <small>Pull apps from S/4HANA, SuccessFactors, Ariba</small></div></div>
+        <div class="feat"><div class="fc y">✓</div><div class="ft">Role-based app visibility <small>Users see only their relevant apps</small></div></div>
+        <div class="feat"><div class="fc y">✓</div><div class="ft">UI Integration Cards <small>Live data cards on home pages</small></div></div>
+        <div class="feat"><div class="fc n">–</div><div class="ft" style="color:#aaa;">Team Workspaces <small>Advanced only</small></div></div>
+        <div class="feat"><div class="fc n">–</div><div class="ft" style="color:#aaa;">Microsoft Teams integration <small>Advanced only</small></div></div>
+        <div class="feat"><div class="fc n">–</div><div class="ft" style="color:#aaa;">External users (partners/suppliers) <small>Advanced only</small></div></div>
+        <div style="margin-top:12px;background:var(--mid);border-radius:6px;padding:10px;font-size:12px;color:var(--navy);"><strong>Best for:</strong> RISE customers needing a unified SAP portal. Simple and included at no extra cost.</div>
+      </div></div>
+      <div class="ed-card adv"><div class="ed-head"><h3>Advanced Edition</h3><p>Full digital workplace — separate license required.</p></div>
+      <div class="ed-body">
+        <div class="feat"><div class="fc y">✓</div><div class="ft">Everything in Standard Edition</div></div>
+        <div class="feat"><div class="fc a">✦</div><div class="ft">Team Workspaces <small>Project/department spaces with pages, tasks, feed, documents</small></div></div>
+        <div class="feat"><div class="fc a">✦</div><div class="ft">Microsoft Teams Integration <small>Work Zone pages as tabs inside Teams channels</small></div></div>
+        <div class="feat"><div class="fc a">✦</div><div class="ft">External Users <small>Invite suppliers, customers, partners with governed access</small></div></div>
+        <div class="feat"><div class="fc a">✦</div><div class="ft">Onboarding Journeys <small>Structured content paths for new employees</small></div></div>
+        <div class="feat"><div class="fc a">✦</div><div class="ft">Activity Feed & Communities <small>Social features, @mentions, knowledge base</small></div></div>
+        <div style="margin-top:12px;background:#F5F0FF;border-radius:6px;padding:10px;font-size:12px;color:var(--purple);"><strong>Best for:</strong> Organizations wanting a full digital workplace — collaboration, onboarding, and external user access on top of the SAP portal.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:18px;">
+    <div class="uc-card" onclick="toggleUC(this)"><div class="uc-head" style="background:var(--blue);"><div class="ui">🏭</div><h4>Use Case: RISE Go-Live Portal</h4></div><div class="uc-body"><p>Manufacturer migrating from ECC to S/4HANA uses Work Zone Standard as the new Fiori launchpad replacing SAP GUI.</p></div><div class="uc-detail">2,000 users transition from SAP GUI to Fiori. Six role-based spaces (Finance, Procurement, Inventory, Sales, Production, Management) with relevant apps and dynamic tiles. Key lesson: users needed 2 rounds of UX workshops. Dumping all 80 apps on one page was rejected — role-based filtering to ~12 apps per user was the breakthrough for adoption.</div></div>
+    <div class="uc-card" onclick="toggleUC(this)"><div class="uc-head" style="background:var(--purple);"><div class="ui">🤝</div><h4>Use Case: HR Digital Workplace</h4></div><div class="uc-body"><p>15,000-person company deploys Work Zone Advanced as global intranet replacing SharePoint — with full SAP integration.</p></div><div class="uc-detail">Advanced Edition with company home page, department spaces, a "Day One" onboarding workspace, and communities. Integrations: SuccessFactors HR apps, S/4HANA expense approvals via My Inbox, SAP Concur travel tile. Key lesson: the onboarding workspace was the highest-impact feature — new hire adoption went from 40% (old intranet) to 82% in 3 months.</div></div>
+  </div>
+</div>
+
+<!-- sub: SAP Scenarios -->
+<div id="sap-sapscenarios" class="sub-page">
+  <p class="sec-title">SAP Real-World Scenarios</p>
+  <p class="sec-desc">Real situations from live SAP programs. Read each, then reveal how an experienced PM would respond.</p>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 1: UAT is Behind — Go-Live is in 6 Weeks</h3><span class="sc-badge">Deploy Risk</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">You are in week 3 of a 4-week UAT window. Test completion is at 38% (target was 70% by now). Business users are citing workload. You have 9 critical defects open. The go-live date was announced to the board.</p>
+      <div class="sc-challenge">💬 The board date is fixed. The team is behind. You have critical defects open. What is your move?</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer"><strong>Do not hide the problem.</strong> The worst thing you can do is let this drift another week while hoping things improve.<br><br><strong>Step 1 — Assess realistically.</strong> Of the 9 critical defects, how many are true blockers vs. workaroundable at go-live? Of remaining test scripts, what is the critical path coverage?<br><br><strong>Step 2 — Escalate to the sponsor immediately.</strong> Present three options: (a) go live as planned with known risk, (b) extend UAT by 2 weeks and adjust the go-live date, (c) go live with reduced scope. Give your recommendation.<br><br><strong>Step 3 — Dedicate resources.</strong> Work with business leadership to ring-fence UAT testers for the next 2 weeks. This is a resourcing problem disguised as a testing problem.<br><br><strong>Key principle:</strong> A board-announced date can be changed. A failed go-live cannot be undone.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 2: Data Migration Mock Load Failed — 30% Rejection</h3><span class="sc-badge">Data Migration</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">Your second data migration mock load for Material Masters (12,000 records) finished with a 30% rejection rate. Three root causes: duplicate vendor codes in legacy, missing required SAP fields, and character encoding errors. Cutover is 8 weeks away.</p>
+      <div class="sc-challenge">💬 Business data owners say it is "not their problem." Cutover is 8 weeks away. What do you do?</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer"><strong>Data migration problems are never purely technical — they are always also ownership problems.</strong><br><br><strong>Step 1 — Assign a named business owner to each issue type.</strong> The PM cannot fix data quality. Duplicate vendor codes need a Procurement decision. Missing fields need a business SME to define defaults.<br><br><strong>Step 2 — Quantify the cutover risk.</strong> With 30% rejection at mock 2, mock 3 must hit 95%+ for cutover to be viable. Calculate how many records need fixing — make it a measurable effort with a deadline.<br><br><strong>Step 3 — Fix the technical issues in parallel.</strong> Character encoding can be fixed in the ETL mapping layer. Do not wait for all root causes before fixing what you can.<br><br><strong>Step 4 — Escalate if business is not engaging.</strong> This is a go-live risk, not an IT problem. The CFO needs to hear it.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><h3>Scenario 3: Post Go-Live — Critical Process Broken in Production</h3><span class="sc-badge">Hypercare</span></div>
+    <div class="sc-body">
+      <p class="sc-situation">Day 4 post go-live. All goods receipts in SAP are posting to the wrong GL account — a config error not caught in SIT or UAT. 240 GR documents posted incorrectly. The warehouse team has reverted to the legacy system.</p>
+      <div class="sc-challenge">💬 Production is broken. The business has reverted to legacy. What is your war room response?</div>
+      <button class="sc-toggle" onclick="toggleAnswer(this)">Reveal Approach</button>
+      <div class="sc-answer"><strong>Activate your war room. This is exactly what hypercare is designed for.</strong><br><br><strong>Immediate (first 2 hours):</strong> Assemble MM functional lead, FI lead, Basis, and a senior business rep. Confirm root cause. Get an estimated fix time. Communicate status to the executive sponsor in plain language: "We have a critical issue, here is what it is, here is our response."<br><br><strong>Stabilize the business:</strong> If the fix takes more than 24 hours, agree on a controlled interim process with the warehouse — not full legacy reversion, but a managed workaround.<br><br><strong>Fix and validate:</strong> Config fix in dev → transport to QA → accelerated regression test → production transport → validate with 5 live transactions before releasing to all users.<br><br><strong>Remediate the data:</strong> Assign dedicated resource to reverse and repost the 240 incorrect documents. Give them a deadline.<br><br><strong>Post-incident:</strong> Investigate why this was not caught in SIT/UAT. Document it in lessons learned.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end sap -->
+
+<!-- ════════════════ GLOSSARY ════════════════ -->
+<div id="page-glossary" class="page">
+  <div style="padding-top:16px;">
+    <p class="sec-title">Glossary</p>
+    <p class="sec-desc">Combined terms from Project Management, Agile, SAP, and BTP. Search to filter.</p>
+    <input class="gsearch" type="text" placeholder="Search terms..." oninput="filterGlossary(this.value)" id="gsearch"/>
+    <div class="glist" id="glist"></div>
+  </div>
+</div>
+
+<script>
+const subNavMap={pmf:'sub-pmf',agile:'sub-agile',sap:'sub-sap'};
+function showMain(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.main-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.sub-nav').forEach(s=>s.classList.remove('visible'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(subNavMap[id]){
+    document.getElementById(subNavMap[id]).classList.add('visible');
+    const firstBtn=document.querySelector('#'+subNavMap[id]+' button');
+    if(firstBtn)firstBtn.click();
+  }
+  window.scrollTo(0,0);
+}
+function showSub(section,id,btn){
+  const page=document.getElementById('page-'+section);
+  page.querySelectorAll('.sub-page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(section+'-'+id);
+  if(target)target.classList.add('active');
+  const subNav=document.getElementById('sub-'+section);
+  if(subNav)subNav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function toggleAnswer(btn){const a=btn.nextElementSibling;a.classList.toggle('open');btn.textContent=a.classList.contains('open')?'Hide Approach':'Reveal Approach';}
+function toggleAcc(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}
+let openPhase=null;
+function togglePhase(id){const el=document.getElementById(id);if(openPhase&&openPhase!==el)openPhase.classList.remove('open');el.classList.toggle('open');openPhase=el.classList.contains('open')?el:null;}
+let openBTP=null;
+function toggleBTP(id){const el=document.getElementById(id);if(openBTP&&openBTP!==el)openBTP.classList.remove('open');el.classList.toggle('open');openBTP=el.classList.contains('open')?el:null;}
+function toggleUC(card){card.querySelector('.uc-detail').classList.toggle('open');}
+function showTool(id,btn){document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active'));document.getElementById('tool-'+id).classList.add('active');btn.classList.add('active');}
+function showRaid(id,btn){document.querySelectorAll('.raid-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.raid-tab').forEach(b=>b.classList.remove('active'));document.getElementById('raid-'+id).classList.add('active');btn.classList.add('active');}
+
+const principles=[
+  {num:1,title:'Be a Diligent, Respectful, and Caring Steward',color:'#6C5CE7',plain:'A PM takes responsibility seriously — for the project, the team, and the organization. You act with integrity even when no one is watching.',example:'On an SAP implementation, you discover the budget was underestimated by 15%. You report it accurately to the sponsor rather than hiding it. Stewardship means being honest even when the news is uncomfortable.'},
+  {num:2,title:'Create a Collaborative Project Team Environment',color:'#0070F2',plain:'Projects succeed through people working together. A PM builds an environment where team members feel safe to speak up, share problems, and help each other.',example:'Your SAP consultant and the business analyst disagree on how to configure a process. You facilitate a workshop with both parties and a business SME to reach a decision together — rather than letting the conflict fester.'},
+  {num:3,title:'Effectively Engage with Stakeholders',color:'#00B4D8',plain:'Stakeholders are anyone affected by or with influence over your project. Ignoring them creates resistance. Engaging them early and often creates support.',example:'On a software project, you identify that IT Security has not been consulted on the architecture. You bring them in during design — avoiding a costly rework discovered 3 months later during security review.'},
+  {num:4,title:'Focus on Value',color:'#F0AB00',plain:'The purpose of a project is to deliver value — not just deliver on time. A PM continuously asks: are we building the right thing?',example:'Halfway through building a custom SAP report, you discover the business has switched to Power BI. Rather than finishing the SAP report, you redirect the effort — delivering value means delivering what is actually needed now.'},
+  {num:5,title:'Recognize, Evaluate, and Respond to System Interactions',color:'#27AE60',plain:'Projects exist within complex systems. A change in one area ripples through others. A good PM sees these connections.',example:'Changing the GL account structure in FI affects CO cost center reporting, MM goods receipt postings, and SD billing. The PM ensures all workstream leads are informed before the change is made.'},
+  {num:6,title:'Demonstrate Leadership Behaviors',color:'#E17055',plain:'Leadership is not a title — it is action. PMs lead through influence, communication, and example.',example:'The project is behind and morale is low. Instead of adding pressure, you run a retrospective, remove the two biggest blockers, and recognize exceptional team members publicly. Output improves the following sprint.'},
+  {num:7,title:'Tailor Based on Context',color:'#2C3E50',plain:'No two projects are identical. Adapt your approach to fit the project size, industry, team culture, and risk level.',example:'A 3-month internal tool project does not need the same governance as an 18-month SAP transformation. You tailor: weekly standup instead of formal SteerCo, lightweight risk log, Kanban board instead of sprint planning.'},
+  {num:8,title:'Build Quality into Processes and Deliverables',color:'#6C5CE7',plain:'Quality is not checked at the end — it is built in from the start. Prevention is far cheaper than fixing defects after delivery.',example:'You enforce code reviews for every pull request from day one. A team that skips reviews speeds up initially but spends the final 2 months in an endless bug-fix cycle.'},
+  {num:9,title:'Navigate Complexity',color:'#0070F2',plain:'Complex projects have many interconnected parts, uncertain outcomes, and unpredictable people. Learn to work with complexity — not try to eliminate it.',example:'Your SAP project spans 4 countries, 3 languages, 6 modules, and 2 SI vendors. You cannot control everything. Instead, you create clear decision rights, escalation paths, and a RAID log that makes complexity visible and manageable.'},
+  {num:10,title:'Optimize Risk Responses',color:'#00B4D8',plain:'Risk management is about making conscious choices — which risks to accept, reduce, transfer, or avoid.',example:'The data migration risk is rated High. You run 3 mock loads instead of the usual 2 — investing extra time to reduce the probability of a cutover failure. You accept the cost of the extra mock load to reduce a higher-impact risk.'},
+  {num:11,title:'Embrace Adaptability and Resiliency',color:'#F0AB00',plain:'Projects encounter the unexpected. Rigid plans break; adaptive teams succeed. Build flexibility into your approach.',example:'Your go-live is delayed 4 weeks due to a SAP licensing issue. Instead of treating it as a crisis, you use the time to run an additional UAT round — turning the delay into an opportunity for a cleaner launch.'},
+  {num:12,title:'Enable Change to Achieve the Envisioned Future State',color:'#27AE60',plain:'A PM\'s job is not just to deliver software — it is to help the organization actually adopt and benefit from what was built.',example:'The SAP system is technically perfect at go-live, but 40% of users still use the old process 3 months later. You implement a superuser network, refresher training, and add adoption metrics to the SteerCo dashboard. Technology without adoption delivers no value.'},
+];
+function renderPrinciples(){
+  const el=document.getElementById('principles-list');if(!el)return;
+  el.innerHTML=principles.map(p=>`<div class="accordion"><div class="acc-head" onclick="toggleAccordion(this)"><div style="display:flex;align-items:center;gap:12px;"><div class="num" style="background:${p.color};">${p.num}</div><span>${p.title}</span></div><span class="chevron">⌄</span></div><div class="acc-body"><div style="margin-bottom:10px;font-size:14px;color:var(--navy);font-weight:600;">${p.plain}</div><div class="callout tip"><div class="cl">ERP / Software Example</div>${p.example}</div></div></div>`).join('');
+}
+function toggleAccordion(head){const body=head.nextElementSibling;head.classList.toggle('open');body.classList.toggle('open');}
+
+const domains=[
+  {icon:'👥',name:'Stakeholders',color:'#6C5CE7',body:'Managing relationships with everyone who has interest in or is affected by the project.',detail:'Key activities: stakeholder identification, engagement planning, regular check-ins, and expectation management. On an ERP project this includes the CFO, IT team, department heads, end users, and the SAP implementation partner.'},
+  {icon:'🤝',name:'Team',color:'#0070F2',body:'Building and leading a high-performing, collaborative project team.',detail:'Key activities: defining roles, onboarding, resolving conflicts, and motivating people. On an SAP project your team spans consultants, business analysts, IT staff, and business SMEs — often from different companies.'},
+  {icon:'🗓',name:'Development Approach & Life Cycle',color:'#00B4D8',body:'Choosing the right delivery approach — Waterfall, Agile, or Hybrid — and defining project phases.',detail:'SAP Activate is a Hybrid approach: structured phases (Discover, Prepare, Explore) followed by Agile sprints in Realize. Choosing the right lifecycle is one of the first decisions a PM makes.'},
+  {icon:'📋',name:'Planning',color:'#F0AB00',body:'Creating and maintaining plans — schedule, budget, resources, scope, quality, and communications.',detail:'Planning is ongoing — not just something done at the start. The master schedule, RACI, risk register, and budget tracker are all living documents updated as the project evolves.'},
+  {icon:'⚙️',name:'Project Work',color:'#27AE60',body:'Managing day-to-day work — coordinating teams, managing vendors, maintaining processes.',detail:'Running standups, unblocking issues, managing SI vendor performance, ensuring configuration decisions are documented and signed off. The PM does not do the work — but ensures it gets done.'},
+  {icon:'📦',name:'Delivery',color:'#E17055',body:'Ensuring what is built actually meets requirements and delivers the intended value.',detail:'Delivery includes scope control, quality management, and benefits realization. On an SAP project: genuine UAT, go-live criteria met, and post-go-live KPIs tracked.'},
+  {icon:'📊',name:'Measurement',color:'#2C3E50',body:'Defining, tracking, and acting on metrics that show whether the project is on track.',detail:'Key SAP project metrics: sprint velocity, defect count, test completion %, data migration rejection rate, training completion %, and post go-live adoption rate. If you cannot measure it, you cannot manage it.'},
+  {icon:'⚡',name:'Uncertainty',color:'#6C5CE7',body:'Identifying, assessing, and responding to risks, ambiguity, and complexity.',detail:'Uncertainty management goes beyond a risk register. It includes scenario planning, contingency budgeting, and team resilience. On SAP projects the biggest uncertainties are data quality, user adoption, and SI delivery capability.'},
+];
+function renderDomains(){
+  const g=document.getElementById('domains-grid');if(!g)return;
+  g.innerHTML=domains.map((d,i)=>`<div class="domain-card" id="dc${i}" onclick="toggleDomain(${i})"><div class="dc-head" style="background:${d.color};"><div class="dc-icon">${d.icon}</div><div class="dc-name">${d.name}</div></div><div class="dc-body"><p style="margin-bottom:8px;">${d.body}</p><div style="color:var(--navy);font-size:12px;line-height:1.6;">${d.detail}</div></div></div>`).join('');
+}
+function toggleDomain(i){document.getElementById('dc'+i).classList.toggle('open');}
+
+const wbsData=[{id:'1',label:'ERP Implementation Project',color:'#0A2E57',children:[
+  {id:'1.1',label:'Project Management',color:'#0070F2',detail:'Charter, schedule, budget management, stakeholder communications, RAID log, steering committee reports.',children:[
+    {id:'1.1.1',label:'Project Charter',color:'#0070F2',detail:'Defines project scope, objectives, budget, timeline, and sponsor sign-off. The PM\'s license to operate.'},
+    {id:'1.1.2',label:'Project Schedule',color:'#0070F2',detail:'Master Gantt showing all phases, milestones, and dependencies. Updated weekly.'},
+    {id:'1.1.3',label:'Risk & Issue Log',color:'#0070F2',detail:'RAID log tracking all risks, assumptions, issues, and dependencies with owners and mitigation plans.'},
+  ]},
+  {id:'1.2',label:'Finance Module (FI/CO)',color:'#6C5CE7',detail:'All configuration, testing, and go-live activities for Finance and Controlling.',children:[
+    {id:'1.2.1',label:'Fit-Gap Workshops',color:'#6C5CE7',detail:'3-day workshops where consultant demos standard FI processes and business confirms or raises gaps.'},
+    {id:'1.2.2',label:'Configuration & Build',color:'#6C5CE7',detail:'GL, AP, AR, and CO configuration across multiple Realize sprints. Unit tested by the FI consultant.'},
+    {id:'1.2.3',label:'UAT & Sign-Off',color:'#6C5CE7',detail:'Finance team runs end-to-end scenarios: invoice processing, payment runs, month-end closing. CFO signs off.'},
+  ]},
+  {id:'1.3',label:'Data Migration',color:'#27AE60',detail:'Extracting legacy data, cleansing, transforming to SAP format, and loading.',children:[
+    {id:'1.3.1',label:'Data Extraction & Mapping',color:'#27AE60',detail:'Extract master data and open items from legacy. Map fields to SAP equivalents.'},
+    {id:'1.3.2',label:'Data Cleansing',color:'#27AE60',detail:'Business teams fix duplicates, fill missing fields, correct errors. Most underestimated task.'},
+    {id:'1.3.3',label:'Mock Loads (×3)',color:'#27AE60',detail:'Three practice migration runs. Target: less than 2% rejection rate by mock 3.'},
+  ]},
+  {id:'1.4',label:'Change & Training',color:'#F0AB00',detail:'Ensuring users adopt the new system.',children:[
+    {id:'1.4.1',label:'Training Materials',color:'#F0AB00',detail:'Role-based training guides for each user group (AP clerk, warehouse operator, finance manager).'},
+    {id:'1.4.2',label:'Training Delivery',color:'#F0AB00',detail:'Classroom or virtual sessions. Must complete before go-live. Track completion rate.'},
+  ]},
+]}];
+function buildWBS(nodes,container){
+  nodes.forEach(n=>{
+    const div=document.createElement('div');div.className='wbs-node';
+    const label=document.createElement('div');label.className='wbs-label';
+    label.innerHTML=`<span class="wbs-badge" style="background:${n.color};">${n.id}</span><span>${n.label}</span>`;
+    if(n.detail||n.children){label.style.cursor='pointer';label.onclick=()=>{if(n.children){const c=div.querySelector('.wbs-children');if(c)c.classList.toggle('open');}if(n.detail){const d=div.querySelector('.wbs-detail');if(d)d.classList.toggle('open');}};}
+    div.appendChild(label);
+    if(n.detail){const d=document.createElement('div');d.className='wbs-detail';d.textContent=n.detail;div.appendChild(d);}
+    if(n.children){const c=document.createElement('div');c.className='wbs-children open';buildWBS(n.children,c);div.appendChild(c);}
+    container.appendChild(div);
+  });
+}
+
+const ganttPhases=[
+  {name:'Discover',weeks:'1–4',color:'#6C5CE7',w:4,start:0,detail:'Business case, executive alignment, fit-to-standard demo. Deliverables: project charter approved, scope agreed.'},
+  {name:'Prepare',weeks:'5–8',color:'#0070F2',w:4,start:4,detail:'Governance setup, team onboarding, infrastructure provisioning. Deliverables: RACI, project schedule, RAID log.'},
+  {name:'Explore',weeks:'9–16',color:'#00B4D8',w:8,start:8,detail:'Fit-gap workshops, solution design, RICEF catalog, data migration scoping. All design decisions signed off.'},
+  {name:'Realize',weeks:'17–32',color:'#F0AB00',w:16,start:16,detail:'Agile sprints: configure SAP, build RICEF, run SIT, UAT, and data migration mock loads. Longest phase.'},
+  {name:'Deploy',weeks:'33–36',color:'#27AE60',w:4,start:32,detail:'Final migration, cutover execution, go-live. The most critical 4 weeks of the program.'},
+  {name:'Run',weeks:'37–44',color:'#2C3E50',w:8,start:36,detail:'Hypercare support, issue resolution, KPI tracking, AMS handover, lessons learned.'},
+];
+const totalWeeks=44;
+function renderGantt(){
+  const t=document.getElementById('gantt-table');if(!t)return;
+  const wCols=Array.from({length:totalWeeks},(_,i)=>`<th style="min-width:18px;text-align:center;font-size:9px;">W${i+1}</th>`).join('');
+  t.innerHTML=`<thead><tr><th style="min-width:120px;">Phase</th>${wCols}</tr></thead><tbody>${ganttPhases.map((p,pi)=>{
+    const cells=Array.from({length:totalWeeks},(_,i)=>{
+      if(i===p.start)return`<td class="gantt-bar-cell" colspan="${p.w}"><div class="gantt-bar" style="background:${p.color};width:100%;" onclick="showGanttDetail(${pi})">${p.name}</div></td>`;
+      else if(i>p.start&&i<p.start+p.w)return'';
+      return'<td></td>';
+    }).join('');
+    return`<tr><td style="font-weight:700;font-size:12px;color:var(--navy);">${p.name}<br><span style="font-size:10px;color:var(--muted);">Weeks ${p.weeks}</span></td>${cells}</tr>`;
+  }).join('')}</tbody>`;
+}
+function showGanttDetail(i){const d=document.getElementById('gantt-detail');const p=ganttPhases[i];d.style.display='block';d.innerHTML=`<strong style="color:${p.color};">${p.name} (Weeks ${p.weeks})</strong><br>${p.detail}`;}
+
+const mods=[
+  {code:'FI',name:'Financial Accounting',desc:'GL, AP, AR, asset accounting, bank reconciliation.',procs:['General Ledger posting','Accounts Payable','Accounts Receivable','Asset Accounting','Bank reconciliation'],intg:['CO (cost assignment)','MM (goods receipt/invoice)','SD (billing to AR)'],example:'When a vendor delivery arrives in MM, SAP automatically posts a financial document in FI — eliminating manual journal entries.'},
+  {code:'CO',name:'Controlling',desc:'Cost centers, profit centers, product costing, profitability analysis.',procs:['Cost Center Accounting','Profit Center Accounting','Internal Orders','Product Cost Planning','Profitability Analysis'],intg:['FI (primary costs)','PP (production costs)','SD (revenue)'],example:'An oil company tracks drilling well costs via CO Internal Orders — every cost captured and settled to the asset on project completion.'},
+  {code:'MM',name:'Materials Management',desc:'Procurement, purchase orders, goods receipt, inventory.',procs:['Purchase Requisition → PO','Goods Receipt','Invoice Verification','Inventory Management','MRP'],intg:['FI (GR/IR accounting)','SD (stock for sales)','PP (production supply)'],example:'An FMCG company creates a PO. When goods arrive, the warehouse posts a Goods Receipt — automatically reducing the PO quantity and creating an accounting document in FI.'},
+  {code:'SD',name:'Sales & Distribution',desc:'Order management, pricing, delivery, billing, credit management.',procs:['Sales Order creation','Pricing & conditions','Delivery & picking','Billing / invoicing','Credit limit check'],intg:['MM (stock availability)','FI (billing to AR)','CO (revenue posting)'],example:'A customer order triggers automatic credit check, stock confirmation, warehouse delivery note, and customer invoice — the full Order-to-Cash in one system.'},
+  {code:'PP',name:'Production Planning',desc:'MRP, production orders, shop floor control, BOM, routings.',procs:['Bill of Materials (BOM)','Work Centers & Routings','MRP run','Production Order processing','Order confirmation'],intg:['MM (material supply)','CO (production costing)','QM (quality inspection)'],example:'Running MRP evaluates demand, checks stock, and automatically creates planned orders for production and purchase requisitions for raw materials.'},
+  {code:'HR',name:'Human Resources (HCM)',desc:'Personnel admin, payroll, time management, org management.',procs:['Org Management','Personnel Administration','Time Management','Payroll','Benefits'],intg:['FI/CO (payroll cost posting)','PP (capacity planning)'],example:'Monthly payroll posts salary costs directly to cost centers in CO — eliminating manual journals from the payroll team.'},
+  {code:'PM',name:'Plant Maintenance',desc:'Equipment master, preventive maintenance, work orders.',procs:['Equipment master','Maintenance plans','Work order processing','Notifications','Maintenance history'],intg:['MM (spare parts)','CO (cost tracking)','HR (labor)'],example:'Preventive maintenance plans trigger work orders automatically before service intervals. Technicians confirm time and materials — costs flow to CO automatically.'},
+  {code:'PS',name:'Project System',desc:'WBS, project budgeting, cost management, milestones.',procs:['Work Breakdown Structure (WBS)','Network activities','Project budgeting','Cost planning','Project settlement'],intg:['CO (cost assignment)','FI (capitalization)','MM (project procurement)'],example:'A $50M capital project is managed in SAP PS. WBS elements track costs for engineering, procurement, and construction. Costs settle to fixed assets on completion.'},
+];
+let openMod=null;
+function renderModules(){
+  const g=document.getElementById('mod-grid');if(!g)return;
+  g.innerHTML=mods.map((m,i)=>`<div class="mod-card" id="mc${i}" onclick="showMod(${i})"><div class="mod-code">${m.code}</div><div class="mod-name">${m.name}</div><div class="mod-desc">${m.desc}</div></div>`).join('');
+}
+function showMod(i){
+  const m=mods[i];const panel=document.getElementById('mod-detail-panel');
+  document.querySelectorAll('.mod-card').forEach((c,idx)=>c.classList.toggle('selected',idx===i));
+  if(openMod===i){panel.classList.remove('open');openMod=null;document.getElementById('mc'+i).classList.remove('selected');return;}
+  openMod=i;
+  panel.innerHTML=`<h3>${m.code} — ${m.name}</h3><div class="md-grid"><div class="md-col"><h4>Key Processes</h4><ul>${m.procs.map(p=>`<li>${p}</li>`).join('')}</ul></div><div class="md-col"><h4>Key Integrations</h4><ul>${m.intg.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="ex-box"><div class="ex-label">Real Example</div><p style="font-size:13px;color:var(--text);">${m.example}</p></div>`;
+  panel.classList.add('open');
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+
+const glossaryData=[
+  {t:'Project',c:'PM',d:'Temporary work with a specific goal, a start date, and an end date. When the goal is achieved, the project ends.'},
+  {t:'Project Manager (PM)',c:'PM',d:'The person responsible for delivering the project on time, within budget, and to the agreed scope — while managing people, risks, and stakeholders.'},
+  {t:'PMBOK',c:'PM',d:'Project Management Body of Knowledge — PMI\'s guide to PM best practices. The 7th edition (2021) introduced 12 principles and 8 performance domains.'},
+  {t:'Project Triangle',c:'PM',d:'The three constraints of every project: Scope, Time, and Cost. Change one and the others are affected.'},
+  {t:'WBS',c:'PM',d:'Work Breakdown Structure — a hierarchical decomposition of project scope into manageable work packages.'},
+  {t:'RACI',c:'PM',d:'Responsible, Accountable, Consulted, Informed — a matrix clarifying ownership of each activity. Every task needs exactly one A.'},
+  {t:'Risk Register',c:'PM',d:'A living document tracking identified risks, their probability, impact, owner, and mitigation actions. Updated weekly.'},
+  {t:'Gantt Chart',c:'PM',d:'A bar chart showing the project schedule — what work happens when, how long it takes, and dependencies between tasks.'},
+  {t:'Stakeholder',c:'PM',d:'Anyone affected by or with influence over the project — sponsors, users, IT teams, vendors, regulators.'},
+  {t:'Change Control',c:'PM',d:'A formal process for evaluating and approving changes to scope, schedule, or budget. Prevents unauthorized scope creep.'},
+  {t:'RAG Status',c:'PM',d:'Red/Amber/Green — traffic light project health indicator. Red = at risk. Amber = concern being managed. Green = on track.'},
+  {t:'Lessons Learned',c:'PM',d:'A structured review at project end capturing what went well, what didn\'t, and what to do differently next time.'},
+  {t:'Agile',c:'Agile',d:'A mindset for delivering work in small, frequent iterations. Embraces change and customer collaboration over rigid upfront planning.'},
+  {t:'Scrum',c:'Agile',d:'The most widely used Agile framework. Organizes work into Sprints with defined roles (PO, SM, Dev Team) and ceremonies.'},
+  {t:'Sprint',c:'Agile',d:'A fixed time-box (usually 2 weeks) during which the team commits to completing a defined set of work and demonstrates it.'},
+  {t:'Product Owner (PO)',c:'Agile',d:'Decides what gets built and in what order. Represents the business. Owns and prioritizes the Product Backlog.'},
+  {t:'Scrum Master (SM)',c:'Agile',d:'Facilitates Scrum, removes blockers, coaches the team. Does NOT manage people or assign tasks.'},
+  {t:'Product Backlog',c:'Agile',d:'The prioritized list of everything that might be built. Maintained by the Product Owner. Top items are most refined and valuable.'},
+  {t:'Kanban',c:'Agile',d:'An Agile method focused on visualizing work and limiting WIP. Work flows continuously rather than in sprints.'},
+  {t:'WIP Limit',c:'Agile',d:'Work In Progress limit — maximum items allowed in a Kanban column at one time. Prevents starting more than can be finished.'},
+  {t:'Definition of Done',c:'Agile',d:'A team-agreed checklist defining what "complete" means. If a task does not meet it, it is not done — regardless of pressure.'},
+  {t:'Retrospective',c:'Agile',d:'End-of-sprint ceremony: What went well? What didn\'t? What will we change? Critical for continuous improvement.'},
+  {t:'Velocity',c:'Agile',d:'Amount of work a team completes per sprint. Used to forecast how much can be delivered in future sprints.'},
+  {t:'SAP S/4HANA',c:'SAP',d:'SAP\'s next-generation ERP platform on the HANA in-memory database. Successor to SAP ECC. Most modern SAP implementations target it.'},
+  {t:'SAP Activate',c:'SAP',d:'SAP\'s official implementation methodology. Six phases: Discover, Prepare, Explore, Realize, Deploy, Run. A hybrid of structured phases and Agile sprints.'},
+  {t:'RISE with SAP',c:'SAP',d:'SAP\'s bundled cloud migration offering. Includes S/4HANA Cloud, BTP credits, Build Work Zone Standard, and managed infrastructure.'},
+  {t:'RICEF',c:'SAP',d:'Reports, Interfaces, Conversions, Enhancements, Forms — five types of custom SAP development. Each adds cost, time, and testing effort.'},
+  {t:'Fit-Gap',c:'SAP',d:'A business requirement that cannot be met by standard SAP without customization. Usually results in a RICEF item.'},
+  {t:'RAID Log',c:'SAP',d:'Risks, Assumptions, Issues, Dependencies — the central health-tracking document for an SAP program. Updated weekly by the PM.'},
+  {t:'SIT',c:'SAP',d:'System Integration Testing — validates end-to-end processes across modules. Run by the implementation team.'},
+  {t:'UAT',c:'SAP',d:'User Acceptance Testing — business-led testing validating the system meets real user needs. Required before go-live sign-off.'},
+  {t:'Hypercare',c:'SAP',d:'Elevated support period (4–8 weeks) immediately after go-live. Implementation team stays engaged to resolve production issues fast.'},
+  {t:'Cutover',c:'SAP',d:'The controlled transition from legacy to SAP production — final data migration, system freeze, and go-live activation.'},
+  {t:'SteerCo',c:'SAP',d:'Steering Committee — executive governance body for budget decisions, major scope changes, and go/no-go approvals.'},
+  {t:'Go/No-Go',c:'SAP',d:'Formal decision point before go-live where the SteerCo reviews readiness and approves or delays the cutover.'},
+  {t:'SAP BTP',c:'BTP',d:'SAP Business Technology Platform — cloud platform combining integration, extension, analytics, AI, and application development services.'},
+  {t:'Build Work Zone',c:'BTP',d:'SAP\'s cloud digital workplace portal. Provides unified Fiori launchpad, team workspaces, and content federation from connected SAP systems.'},
+  {t:'Content Federation',c:'BTP',d:'Mechanism that pulls app catalogs from backend SAP systems into Work Zone without duplicating the apps. Apps still run on the backend.'},
+  {t:'SAP Task Center',c:'BTP',d:'BTP service aggregating workflow tasks from S/4HANA, SuccessFactors, Ariba, Concur into a unified My Inbox in Work Zone.'},
+  {t:'IAS',c:'BTP',d:'Identity Authentication Service — SAP BTP\'s cloud Identity Provider handling SSO, MFA, and user authentication for Work Zone.'},
+  {t:'Cloud Connector',c:'BTP',d:'Java agent installed on-premise creating a secure outbound tunnel to BTP. Required for connecting Work Zone to on-premise SAP systems.'},
+  {t:'UI Integration Card',c:'BTP',d:'Modular content element (List, Table, Analytical, KPI) displaying live data from backend systems on a Work Zone page.'},
+  {t:'Standard Edition',c:'BTP',d:'Build Work Zone edition included in RISE with SAP. Provides unified Fiori launchpad, content federation, and role-based access.'},
+  {t:'Advanced Edition',c:'BTP',d:'Adds team workspaces, social features, onboarding journeys, MS Teams integration, and external user support on top of Standard Edition.'},
+];
+const catColors={PM:'#0070F2',Agile:'#6C5CE7',SAP:'#F0AB00',BTP:'#00B4D8'};
+function renderGlossary(filter=''){
+  const filtered=glossaryData.filter(g=>g.t.toLowerCase().includes(filter.toLowerCase())||g.d.toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('glist').innerHTML=filtered.length?filtered.map(g=>`<div class="gitem"><div class="gcat" style="color:${catColors[g.c]||'#666'};">${g.c}</div><div class="gterm">${g.t}</div><div class="gdef">${g.d}</div></div>`).join(''):'<p style="color:var(--muted);font-size:14px;grid-column:1/-1;">No matching terms.</p>';
+}
+function filterGlossary(v){renderGlossary(v);}
+
+renderPrinciples();
+renderDomains();
+renderModules();
+renderGlossary();
+const wbsContainer=document.getElementById('wbs-tree');
+if(wbsContainer)buildWBS(wbsData,wbsContainer);
+renderGantt();
+</script>
+</body>
+</html>
